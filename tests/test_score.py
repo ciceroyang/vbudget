@@ -36,7 +36,7 @@ def test_rare_identifier_beats_common_year() -> None:
     header = blk("工单号 项目 金额 状态 提交时间", 0, 0, 2000, 40)
     rows = [blk(f"T-2026-{10400 + i} 项目{i} {100 + i}.00 待审核 2026-12-01",
                 0, 100 + i * 50, 2000, 140 + i * 50) for i in range(20)]
-    ranked = score_blocks("工单 T-2026-10417 的金额是多少？", [header] + rows)
+    ranked = score_blocks("工单 T-2026-10417 的金额是多少？", [header, *rows])
     assert "T-2026-10417" in ranked[0].block.text
     assert ranked[0].block.text != header.text
 
