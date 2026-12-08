@@ -13,8 +13,8 @@ from __future__ import annotations
 import math
 import re
 from collections import Counter
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Iterable, Sequence
 
 from .regions import Block
 
@@ -147,5 +147,12 @@ def score_blocks(query: str, blocks: Sequence[Block],
     return raw
 
 
-__all__ = ["Scored", "tokenize", "ascii_tokens", "score_blocks", "KIND_PRIOR",
-           "REGION_RULES", "region_bonus"]
+__all__ = [
+    "KIND_PRIOR",
+    "REGION_RULES",
+    "Scored",
+    "ascii_tokens",
+    "region_bonus",
+    "score_blocks",
+    "tokenize",
+]

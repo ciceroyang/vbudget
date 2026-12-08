@@ -68,7 +68,7 @@ def main() -> None:
         try:
             j = nonstream(n)
             print(f"非流式 {n} 图 -> usage={j.get('usage')}")
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"非流式 {n} 图 -> FAILED {type(exc).__name__}: {exc}")
 
     print()

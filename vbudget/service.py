@@ -39,7 +39,7 @@ def _load_image(value: str) -> Image.Image:
         return Image.open(p)
     try:
         return Image.open(io.BytesIO(base64.b64decode(value)))
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         raise ValueError("image 既不是可读路径也不是可解码的 base64") from exc
 
 
@@ -68,7 +68,7 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------- 路由 ----------
 
-    def do_GET(self) -> None:  # noqa: N802
+    def do_GET(self) -> None:
         if self.path.split("?")[0] != "/health":
             self._send(404, {"error": "not found"})
             return
@@ -81,8 +81,13 @@ class Handler(BaseHTTPRequestHandler):
             "min_pixels": self.vb.spec.min_pixels,
         })
 
-    def do_POST(self) -> None:  # noqa: N802
+    def do_POST(self) -> None:
         route = self.path.split("?")[0]
+        # 先判路由再读请求体：否则未知路径会先被参数校验拦成 400
+        if route not in ("/plan", "/ask"):
+            self._send(404, {"error": "not found"})
+            return
+
         try:
             req = self._read_json()
         except json.JSONDecodeError as exc:
@@ -98,7 +103,7 @@ class Handler(BaseHTTPRequestHandler):
         budget = int(req.get("budget", 1200))
         try:
             img = _load_image(str(image))
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self._send(400, {"error": str(exc)})
             return
 
@@ -106,7 +111,7 @@ class Handler(BaseHTTPRequestHandler):
             with _LOCK:                      # OCR 引擎非线程安全，串行化
                 diag = Diagnostics()
                 plan = self.vb.plan(query, img, PolicyParams(budget=budget), diag)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self._send(500, {"error": f"plan failed: {type(exc).__name__}: {exc}"})
             return
 
@@ -132,7 +137,7 @@ class Handler(BaseHTTPRequestHandler):
             with ChatClient(self.cfg) as client:
                 reply = self.vb.ask(client, img, query,
                                     max_tokens=int(req.get("max_tokens", 128)))
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             self._send(502, {"error": f"model call failed: {type(exc).__name__}: {exc}",
                              **out})
             return

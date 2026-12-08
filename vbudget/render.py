@@ -1,8 +1,8 @@
 """把 Plan 落成真实图片。"""
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Sequence
 
 from PIL import Image, ImageDraw
 
@@ -108,5 +108,12 @@ def contact_sheet(images: Sequence[Image.Image], out_path: str | Path,
     return p
 
 
-__all__ = ["render_thumb", "render_crop", "render_band", "render_plan", "save_plan",
-           "visualize", "contact_sheet"]
+__all__ = [
+    "contact_sheet",
+    "render_band",
+    "render_crop",
+    "render_plan",
+    "render_thumb",
+    "save_plan",
+    "visualize",
+]

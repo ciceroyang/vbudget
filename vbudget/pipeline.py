@@ -12,7 +12,6 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Sequence
 
 from PIL import Image
 
@@ -99,4 +98,4 @@ class VBudget:
         return client.ask_images(paths, query, **ask_kw)
 
 
-__all__ = ["VBudget", "Diagnostics", "PolicyParams", "Plan"]
+__all__ = ["Diagnostics", "Plan", "PolicyParams", "VBudget"]

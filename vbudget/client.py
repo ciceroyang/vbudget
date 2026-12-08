@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import base64
 import json
+import math
 import mimetypes
 import time
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import Any
 
 import requests
 
@@ -123,7 +125,7 @@ class ChatClient:
                         break
                     reply.chunks += 1
                     now = time.perf_counter() - t0
-                    if reply.ttft != reply.ttft:  # NaN 检查
+                    if math.isnan(reply.ttft):
                         reply.ttft = now
                     try:
                         j = json.loads(data)
@@ -136,7 +138,7 @@ class ChatClient:
                     if delta.get("reasoning_content"):
                         reply.reasoning += delta["reasoning_content"]
                     if delta.get("content"):
-                        if reply.first_content != reply.first_content:
+                        if math.isnan(reply.first_content):
                             reply.first_content = now
                         reply.content += delta["content"]
         else:
@@ -169,7 +171,7 @@ class ChatClient:
     def close(self) -> None:
         self._session.close()
 
-    def __enter__(self) -> "ChatClient":
+    def __enter__(self) -> ChatClient:
         return self
 
     def __exit__(self, *exc: object) -> None:
@@ -200,7 +202,7 @@ class Timing:
     total_p95: float
 
     @classmethod
-    def from_replies(cls, replies: Sequence[Reply]) -> "Timing":
+    def from_replies(cls, replies: Sequence[Reply]) -> Timing:
         ttft = [r.ttft for r in replies]
         total = [r.total for r in replies]
         return cls(len(replies), percentile(ttft, 0.5), percentile(ttft, 0.95),
@@ -211,5 +213,12 @@ class Timing:
                 f"total p50={self.total_p50:.3f}s p95={self.total_p95:.3f}s")
 
 
-__all__ = ["Reply", "EndpointConfig", "ChatClient", "Timing",
-           "encode_image", "image_part", "percentile"]
+__all__ = [
+    "ChatClient",
+    "EndpointConfig",
+    "Reply",
+    "Timing",
+    "encode_image",
+    "image_part",
+    "percentile",
+]

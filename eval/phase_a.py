@@ -14,7 +14,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vbudget.ocr import OcrEngine  # noqa: E402
+from vbudget.ocr import OcrEngine
 
 IMAGES = [
     "eval/raw/user-resume.png",
@@ -43,17 +43,15 @@ def main() -> None:
         (OUT / f"{p.stem}.lines.json").write_text(
             json.dumps(dump, ensure_ascii=False), encoding="utf-8")
 
-        ordered = sorted(lines, key=lambda l: l.cy)
+        ordered = sorted(lines, key=lambda x: x.cy)
         if len(ordered) > 40:
             print("-- 前 12 行 --")
-            for l in ordered[:12]:
-                print(f"  y={l.cy:6.0f} {l.text[:64]!r}")
+            for ln in ordered[:12]:
+                print(f"  y={ln.cy:6.0f} {ln.text[:64]!r}")
             print("-- 中段 8 行 --")
             mid = ordered[len(ordered) // 2: len(ordered) // 2 + 8]
-            for l in mid:
-                print(f"  y={l.cy:6.0f} {l.text[:64]!r}")
-        for l in ordered[:0]:
-            pass
+            for ln in mid:
+                print(f"  y={ln.cy:6.0f} {ln.text[:64]!r}")
 
 
 if __name__ == "__main__":

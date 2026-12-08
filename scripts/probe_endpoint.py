@@ -120,14 +120,14 @@ def main() -> None:
         try:
             resp, dt = post(args.base, payload)
             show(tag, resp, dt)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"\n--- {tag} --- FAILED: {type(exc).__name__}: {exc}")
 
     print("\n=== 4) 模型列表 ===")
     try:
         r = requests.get(f"{args.base}/models", timeout=30)
         print(r.status_code, r.text[:300])
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"FAILED: {exc}")
 
 

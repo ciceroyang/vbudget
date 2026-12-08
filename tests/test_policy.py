@@ -1,13 +1,10 @@
 """预算分配与自适应策略的测试。"""
 from __future__ import annotations
 
-import pytest
-
-from vbudget.policy import (PolicyParams, band_for, estimate, plan_crops,
-                            plan_downscale, plan_for)
+from vbudget.policy import PolicyParams, band_for, estimate, plan_crops, plan_downscale, plan_for
 from vbudget.regions import Block
 from vbudget.score import Scored
-from vbudget.tokens import QWENOX, image_tokens
+from vbudget.tokens import image_tokens
 
 TALL = (1920, 9385)      # 18 MP 长网页
 SMALL = (1191, 1581)     # 1.9 MP 简历

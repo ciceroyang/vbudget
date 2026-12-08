@@ -38,3 +38,21 @@ packages = ["vbudget"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# 只开真正会影响正确性的规则。
+# E501 关闭：中文注释按字符算宽度，行宽不具可比性。
+# E741 关闭：`l` 在本项目里始终表示 line，上下文无歧义。
+# RUF001/2/3 关闭：中文全角标点会被判成"混淆字符"，对中文项目全是误报。
+select = ["E", "F", "I", "UP", "B", "RUF"]
+ignore = ["E501", "E741", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# 开发脚本允许分号连写与宽泛异常捕获
+"scripts/*" = ["E702"]
+"eval/*" = ["E702"]
+"tests/*" = ["E702"]

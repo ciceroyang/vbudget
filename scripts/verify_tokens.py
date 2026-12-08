@@ -60,7 +60,7 @@ def main() -> None:
         ]
         try:
             tot = prompt_tokens(content)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"{w}x{h:>7} FAILED {type(exc).__name__}: {exc}")
             continue
         actual = tot - base
@@ -84,7 +84,7 @@ def main() -> None:
             msg = j["choices"][0]["message"]
             print(f"{json.dumps(extra)} -> content={msg.get('content')!r} "
                   f"reasoning={(msg.get('reasoning_content') or '')[:40]!r}")
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"{json.dumps(extra)} -> FAILED {type(exc).__name__}: {exc}")
 
 

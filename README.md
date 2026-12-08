@@ -157,12 +157,13 @@ vbudget/
   pipeline.py   门面（VBudget）
   cli.py        命令行
   service.py    本地 HTTP 服务
-tests/          50 项 pytest（估算/分块/打分/策略/渲染）
+tests/          65 项 pytest（估算/分块/打分/策略/渲染/客户端/服务）
 fixtures/       合成测试图
 sample/         对照图等可展示产物
 scripts/        探测与基准脚本
-eval/           真实截图评测（raw/ 不入库，含个人信息）
+eval/           真实截图评测（raw/ 不入库，含个人信息；two_phase.py 是主入口）
 results/        标定与评测结论
+PLAN.md         原始方案存档 + 方案与实现的逐项对照
 ```
 
 ## 开发
@@ -170,8 +171,13 @@ results/        标定与评测结论
 ```powershell
 python -m venv --system-site-packages .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev,ocr]"
-.venv\Scripts\python.exe -m pytest          # 50 passed
+.venv\Scripts\python.exe -m pytest          # 65 passed
+.venv\Scripts\python.exe -m ruff check vbudget tests eval scripts
 ```
+
+测试覆盖：token 估算（15 个实测量逐个精确匹配）、行聚合、打分与位置先验、
+策略决策与预算降级、渲染锚点、客户端（mock 端点：流式计时 / usage / 多图计数）、
+HTTP 服务（/health、/plan、/ask、错误码）。
 
 > 本机 pip 镜像拉 pillow 索引页会挂住，所以用 `--system-site-packages` 复用基础解释器的
 > Pillow，OCR 依赖用 `--no-deps` 单独装。见 `results/CALIBRATION.md`。

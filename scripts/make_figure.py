@@ -15,10 +15,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vbudget.pipeline import VBudget  # noqa: E402
-from vbudget.policy import PolicyParams  # noqa: E402
-from vbudget.render import render_plan  # noqa: E402
-from vbudget.tokens import QWENOX, downscale_to_tokens, image_tokens  # noqa: E402
+from vbudget.pipeline import VBudget
+from vbudget.policy import PolicyParams
+from vbudget.render import render_plan
+from vbudget.tokens import downscale_to_tokens
 
 FONT = r"C:\Windows\Fonts\msyh.ttc"
 FONT_BD = r"C:\Windows\Fonts\msyhbd.ttc"

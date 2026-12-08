@@ -19,11 +19,11 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.measure_demo_gen import build_invoice  # noqa: E402
-from vbudget.client import ChatClient, EndpointConfig, Timing  # noqa: E402
-from vbudget.pipeline import VBudget  # noqa: E402
-from vbudget.render import contact_sheet, visualize  # noqa: E402
-from vbudget.tokens import QWENOX, downscale_to_tokens, effective_resolution, image_tokens  # noqa: E402
+from scripts.measure_demo_gen import build_invoice
+from vbudget.client import ChatClient, EndpointConfig, Timing
+from vbudget.pipeline import VBudget
+from vbudget.render import contact_sheet, visualize
+from vbudget.tokens import QWENOX, downscale_to_tokens, effective_resolution, image_tokens
 
 
 def main() -> None:
@@ -82,14 +82,14 @@ def main() -> None:
     print(f"\n{'config':<18}{'TTFTp50':>9}{'totalp50':>10}{'out':>5}  {'判定':<6} 答案")
     results = {}
     with ChatClient(EndpointConfig(base=args.base)) as client:
-        for name, paths, tok in configs:
+        for name, paths, _tok in configs:
             replies = []
             print(f"  · {name}", flush=True)
             for _ in range(args.repeat):
                 try:
                     replies.append(client.ask_images(paths, args.query,
                                                      max_tokens=32, temperature=0.0))
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
                     print(f"    failed: {type(exc).__name__}: {exc}")
             if not replies:
                 print(f"{name:<18}{'-':>9}{'-':>10}{'-':>5}  CALL FAILED")
@@ -106,7 +106,7 @@ def main() -> None:
 
     print("\n=== 汇总 ===")
     base = results.get("B0 整图")
-    for name, (tm, hits, n, pt, ct) in results.items():
+    for name, (tm, hits, n, pt, _ct) in results.items():
         speed = f"{base[0].total_p50 / tm.total_p50:.1f}x" if base else "-"
         tok = f"{base[3] / pt:.1f}x" if base and pt else "-"
         print(f"{name:<18} 正确 {hits}/{n}   比 B0 快 {speed:>5}   省 token {tok:>5}")

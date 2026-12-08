@@ -9,8 +9,8 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from typing import Iterable, Sequence
 
 import numpy as np
 from PIL import Image, ImageOps
@@ -162,4 +162,4 @@ def sort_reading_order(lines: Sequence[OcrLine]) -> list[OcrLine]:
     return sorted(lines, key=lambda l: (round(l.cy / max(l.h, 1)), l.x0))
 
 
-__all__ = ["OcrLine", "OcrEngine", "image_key", "lines_text", "sort_reading_order"]
+__all__ = ["OcrEngine", "OcrLine", "image_key", "lines_text", "sort_reading_order"]

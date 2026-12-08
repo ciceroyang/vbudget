@@ -25,7 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vbudget.ocr import OcrEngine, OcrLine  # noqa: E402
+from vbudget.ocr import OcrEngine, OcrLine
 
 MIN_SCORE = 0.72
 MAX_PER_IMAGE = 5
@@ -121,7 +121,7 @@ def main() -> None:
     for p in images:
         try:
             img = Image.open(p)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             skipped.append((p.name, f"open failed {exc}"))
             continue
         if min(img.size) < args.min_side:

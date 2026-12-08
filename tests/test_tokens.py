@@ -7,8 +7,14 @@ from __future__ import annotations
 
 import pytest
 
-from vbudget.tokens import (QWENOX, VisionSpec, downscale_to_tokens,
-                            effective_resolution, image_tokens, smart_resize)
+from vbudget.tokens import (
+    QWENOX,
+    VisionSpec,
+    downscale_to_tokens,
+    effective_resolution,
+    image_tokens,
+    smart_resize,
+)
 
 MEASURED = [
     (32, 32, 66), (64, 64, 66), (100, 100, 66), (128, 128, 66),

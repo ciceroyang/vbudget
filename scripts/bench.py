@@ -18,11 +18,11 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from scripts.measure_demo_gen import build_invoice  # noqa: E402
-from vbudget.client import ChatClient, EndpointConfig  # noqa: E402
-from vbudget.pipeline import VBudget  # noqa: E402
-from vbudget.policy import PolicyParams  # noqa: E402
-from vbudget.tokens import QWENOX, downscale_to_tokens, image_tokens  # noqa: E402
+from scripts.measure_demo_gen import build_invoice
+from vbudget.client import ChatClient, EndpointConfig
+from vbudget.pipeline import VBudget
+from vbudget.policy import PolicyParams
+from vbudget.tokens import QWENOX, downscale_to_tokens, image_tokens
 
 
 @dataclass
@@ -119,7 +119,7 @@ def main() -> None:
                     try:
                         r = client.ask_images(paths, case.query, max_tokens=32,
                                               temperature=0.0)
-                    except Exception as exc:  # noqa: BLE001
+                    except Exception as exc:
                         print(f"    {name} failed: {exc}")
                         continue
                     good = case.gold in r.content
@@ -145,7 +145,7 @@ def main() -> None:
     # markdown
     lines = ["| 配置 | n | 正确 | 视觉token(中位) | TTFT p50 | total p50 |",
              "|---|---|---|---|---|---|"]
-    for name, t in tallies.items():
+    for t in tallies.values():
         r = t.row()
         lines.append(f"| {r['config']} | {r['n']} | {r['acc']} | {r['tok_med']} | "
                      f"{r['ttft_p50']}s | {r['total_p50']}s |")
@@ -160,11 +160,10 @@ def main() -> None:
         f"- 预算：{args.budget} 视觉 token\n\n{table}\n", encoding="utf-8")
 
     print("\n失败样本：")
-    for name, t in tallies.items():
-        bad = [a for a in t.answers if t and a]
     for rec in records:
         if not rec["ok"]:
-            print(f"  {rec['config']:<16} {rec['case']} 期望 {rec['gold']} 得到 {rec['answer'][:30]!r}")
+            print(f"  {rec['config']:<16} {rec['case']} 期望 {rec['gold']} "
+                  f"得到 {rec['answer'][:30]!r}")
 
 
 if __name__ == "__main__":

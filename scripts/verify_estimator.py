@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vbudget.tokens import QWENOX, effective_resolution, image_tokens  # noqa: E402
+from vbudget.tokens import QWENOX, effective_resolution, image_tokens
 
 # (width, height, 实测图像 token 数)
 MEASURED = [

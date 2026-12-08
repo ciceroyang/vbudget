@@ -4,11 +4,11 @@
 
     from vbudget import VBudget, image_tokens
 """
-from .tokens import VisionSpec, image_tokens, smart_resize  # noqa: F401
+from .tokens import VisionSpec, image_tokens, smart_resize
 
 __version__ = "0.1.0"
 
-__all__ = ["VisionSpec", "image_tokens", "smart_resize", "VBudget", "PolicyParams"]
+__all__ = ["PolicyParams", "VBudget", "VisionSpec", "image_tokens", "smart_resize"]
 
 
 def __getattr__(name: str):

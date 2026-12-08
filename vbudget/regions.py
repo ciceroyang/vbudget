@@ -9,8 +9,8 @@
 """
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Sequence
 
 from .ocr import OcrLine, sort_reading_order
 
@@ -45,7 +45,7 @@ class Block:
     def cy(self) -> float:
         return (self.y0 + self.y1) / 2
 
-    def iou(self, other: "Block") -> float:
+    def iou(self, other: Block) -> float:
         ix0, iy0 = max(self.x0, other.x0), max(self.y0, other.y0)
         ix1, iy1 = min(self.x1, other.x1), min(self.y1, other.y1)
         if ix1 <= ix0 or iy1 <= iy0:
@@ -149,4 +149,4 @@ def build_blocks(lines: Sequence[OcrLine], width: int, height: int,
     return blocks
 
 
-__all__ = ["Block", "group_rows", "build_blocks"]
+__all__ = ["Block", "build_blocks", "group_rows"]

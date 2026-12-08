@@ -64,4 +64,4 @@ def build_invoice(n: int = 40, size: tuple[int, int] = (W, H)) -> tuple[Image.Im
     return img, rows
 
 
-__all__ = ["Row", "build_invoice", "font", "W", "H", "ROW_H", "TOP"]
+__all__ = ["ROW_H", "TOP", "H", "Row", "W", "build_invoice", "font"]

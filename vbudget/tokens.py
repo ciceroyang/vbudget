@@ -107,7 +107,13 @@ def tokens_to_area(tokens: int, spec: VisionSpec = QWENOX) -> int:
 
 
 __all__ = [
-    "VisionSpec", "QWENOX", "GENERIC", "MARKER_TOKENS",
-    "smart_resize", "image_tokens", "effective_resolution",
-    "downscale_to_tokens", "tokens_to_area",
+    "GENERIC",
+    "MARKER_TOKENS",
+    "QWENOX",
+    "VisionSpec",
+    "downscale_to_tokens",
+    "effective_resolution",
+    "image_tokens",
+    "smart_resize",
+    "tokens_to_area",
 ]
