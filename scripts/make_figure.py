@@ -86,16 +86,16 @@ def build(img: Image.Image, lang: str, budget: int) -> Image.Image:
     W = PAD * 3 + COL_W * 2
     H = HEADER + body_h + FOOT
     cv = Canvas(W, H, bg=P["paper"])
-    cv.text((PAD, 30), t["title"], 30, P["ink_dark"], "bold")
-    cv.text((PAD, 74), t["query"].format(q=QUERY[lang]), 18, P["muted"])
-    cv.text((PAD, HEADER - 12), t["left"].format(tok=plan.est_tokens), 20, (190, 60, 40), "bold")
-    cv.text((PAD * 2 + COL_W, HEADER - 12), t["right"].format(tok=plan.est_tokens), 20,
-            (30, 110, 170), "bold")
+    cv.text((PAD, 34), t["title"], 29, P["ink"], "bold")
+    cv.text((PAD, 78), t["query"].format(q=QUERY[lang]), 17, P["ink_muted"])
+    cv.text((PAD, HEADER - 10), t["left"].format(tok=plan.est_tokens), 17, P["danger_ink"], "bold")
+    cv.text((PAD * 2 + COL_W, HEADER - 10), t["right"].format(tok=plan.est_tokens), 17,
+            P["accent_ink"], "bold")
 
     top = HEADER + 22
     cv.paste_at(left, (PAD, top))
     cv.paste_at(right, (PAD * 2 + COL_W, top))
-    cv.text((PAD, H - 52), t["note"].format(tok=plan.est_tokens, g=glyph_px), 17, P["muted"])
+    cv.text((PAD, H - 50), t["note"].format(tok=plan.est_tokens, g=glyph_px), 15, P["ink_muted"])
     print(f"[{lang}] plan={plan.describe()} canvas={W}x{H}")
     return cv.finish()
 
