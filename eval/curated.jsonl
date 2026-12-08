@@ -1,0 +1,12 @@
+{"id": "007-speed-req", "image": "eval/raw/007-0AEAD20AA2DB90DEBCB7D94677965056.png", "query": "用户那条提问右侧显示的生成速度是多少 tokens/s？", "answer": "138.80", "type": "speed"}
+{"id": "007-tokens-req", "image": "eval/raw/007-0AEAD20AA2DB90DEBCB7D94677965056.png", "query": "用户那条提问用了多少 token？", "answer": "83", "type": "tokens"}
+{"id": "007-tokens-resp", "image": "eval/raw/007-0AEAD20AA2DB90DEBCB7D94677965056.png", "query": "回复的统计行里显示的 token 总数是多少？", "answer": "15474", "type": "tokens"}
+{"id": "007-speed-resp", "image": "eval/raw/007-0AEAD20AA2DB90DEBCB7D94677965056.png", "query": "回复的统计行里显示的生成速度是多少 t/s？", "answer": "35.71", "type": "speed"}
+{"id": "007-date", "image": "eval/raw/007-0AEAD20AA2DB90DEBCB7D94677965056.png", "query": "右下角任务栏显示的日期是哪天？", "answer": "2026/12/4", "type": "date"}
+{"id": "007-time", "image": "eval/raw/007-0AEAD20AA2DB90DEBCB7D94677965056.png", "query": "右下角任务栏显示的时间是几点几分？", "answer": "23:28", "type": "time"}
+{"id": "007-port", "image": "eval/raw/007-0AEAD20AA2DB90DEBCB7D94677965056.png", "query": "地址栏里 127.0.0.1 后面跟的端口号是多少？", "answer": "9931", "type": "port"}
+{"id": "009-speed", "image": "eval/raw/009-48EC0592A134736B41107FEC55937868.png", "query": "回复上方显示的生成速度是多少 tokens/s？", "answer": "569.99", "type": "speed"}
+{"id": "009-tokens", "image": "eval/raw/009-48EC0592A134736B41107FEC55937868.png", "query": "回复上方显示这次用了多少 token？", "answer": "7536", "type": "tokens"}
+{"id": "009-latency", "image": "eval/raw/009-48EC0592A134736B41107FEC55937868.png", "query": "回复上方显示的耗时是多少秒？", "answer": "13", "type": "latency"}
+{"id": "009-time", "image": "eval/raw/009-48EC0592A134736B41107FEC55937868.png", "query": "右下角任务栏显示的时间是几点几分？", "answer": "23:17", "type": "time"}
+{"id": "009-year", "image": "eval/raw/009-48EC0592A134736B41107FEC55937868.png", "query": "回答里说这首歌收录在多少年的专辑里？", "answer": "2007", "type": "year"}

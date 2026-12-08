@@ -1,0 +1,8 @@
+{"id": "resume-phone", "image": "eval/raw/user-resume.png", "query": "她的手机号是多少？", "answer": "1xxxxxxxxxx", "type": "id"}
+{"id": "resume-ielts", "image": "eval/raw/user-resume.png", "query": "她的 IELTS 成绩是多少？", "answer": "7.0", "type": "num"}
+{"id": "resume-scholar", "image": "eval/raw/user-resume.png", "query": "小米一等奖学金是哪一年获得的？", "answer": "2026", "type": "year"}
+{"id": "resume-token", "image": "eval/raw/user-resume.png", "query": "FairyClaw 的 token 用量降低了约百分之多少？", "answer": "44", "type": "num"}
+{"id": "ms-conf", "image": "eval/raw/user-modelscope.png", "query": "魔搭开发者大会是几月几日？", "answer": "12.12", "type": "date"}
+{"id": "ms-prize", "image": "eval/raw/user-modelscope.png", "query": "「AI造游戏」创作大赛的最高奖金是多少元？", "answer": "15000", "type": "num"}
+{"id": "ms-org", "image": "eval/raw/user-modelscope.png", "query": "Qwen4-35B-A3B-GGUF 这个模型由哪个组织发布？", "answer": "Unsloth", "type": "org"}
+{"id": "wiki-isbn", "image": "eval/raw/wiki-ml-long.png", "query": "参考文献里 Mitchell 那本《Machine learning》的 ISBN 是多少？", "answer": "042807", "type": "isbn"}

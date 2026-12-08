@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 虚拟环境
+.venv/
+.venv2/
+
+# 测试与工具缓存
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# 运行产物
+out-*/
+sample/
+eval/work/
+results/*.json
+
+# 真实截图不入库：里面有手机号、聊天内容等个人信息
+eval/raw/

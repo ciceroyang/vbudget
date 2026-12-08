@@ -1,0 +1,181 @@
+# vbudget
+
+**查询相关的视觉 token 预算。** 不改推理引擎，只决定「发什么图」给多模态模型。
+
+解决的问题：一张 4000×3000 的中文长截图，整张送进本地 VLM，引擎会先把它压到
+1920² 以内（4000×3000 实际只看到 2208×1632），小字直接糊掉；而整图的 token
+开销是裁剪方案的 3 倍以上。vbudget 用 OCR 定位 + 相关性打分，**只发整图缩略图
+和目标区域的原分辨率裁剪**。
+
+## 当前策略：按图大小自适应
+
+| 配置 | 正确 | 视觉 token(中位) | total p50 |
+|---|---|---|---|
+| B0 整图 | 5/8 | 2617 | 5.29s |
+| B1 均匀降采样 | 7/8 | 1269 | 2.23s |
+| **自适应（本方案）** | **7/8** | **1200** | **2.01s** |
+
+```
+像素 <= 5.5 MP -> 整图降采样（省 OCR，保上下文）
+像素  > 5.5 MP -> OCR 定位 + 缩略图 + 目标裁剪（避分辨率悬崖）
+```
+
+- 相对整图：多对 2 题，省 2.2× token，快 2.6×
+- 相对均匀降采样：同精度、更省、更快，且是唯一读对 18 MP 长图 ISBN 的
+- 小图（≤5.5 MP）完全不跑 OCR，省 3–5 秒
+
+详见 [ADAPTIVE.md](results/ADAPTIVE.md) 与 [CLIFF.md](results/CLIFF.md)。
+
+## 效果（本机实测，8 题）
+
+测试图：4000×3000 订单长截图；题目：每行问「X 的订单号」，专考长数字串。
+
+| 配置 | 正确 | 视觉 token | TTFT p50 | total p50 |
+|---|---|---|---|---|
+| B0 整图 | 8/8 | 3521 | 1.28s | 6.53s |
+| B1 均匀降采样（同预算） | **2/8** | 1104 | 1.06s | 1.96s |
+| **B3 查询相关裁剪** | **8/8** | **1094** | 1.07s | **1.68s** |
+
+- 相对整图：**省 3.2× token，快 3.9×**，精度不掉。
+- 相对同预算的「一视同仁降采样」：**2/8 → 8/8**。B1 的典型错误是把
+  `NO-20261208-4412` 读成 `NO.20261108.4431` —— 分辨率损失直接变成事实性错误。
+
+> 这张表的意义不在数字大小，而在**对照**：只跟「整图」比，谁都知道省 token 会快；
+> 只有跟「同预算的均匀降采样」比，才能说明「查询相关地看」真的有用。
+
+## 真实截图（QQ 导出，12 题）
+
+| 配置 | 正确 | 视觉 token(中位) | TTFT p50 | total p50 |
+|---|---|---|---|---|
+| B0 整图 | **12/12** | 3480 | 1.13s | 6.11s |
+| B1 均匀降采样 | 8/12 | 883 | 1.05s | 1.53s |
+| B3 查询相关裁剪 | 10/12 | 886 | 1.05s | 1.44s |
+
+同预算下 8/12 → 10/12，相对整图省 3.9× token、快 4.2×。
+
+**这一轮最大的收获不是分数，是暴露了一个合成数据测不出的盲区**：
+「右下角任务栏显示的时间是几点」这类**位置指代**查询，BM25 完全无能为力 ——
+`23:17` 那行里没有任何一个查询词。加上位置先验（`score.REGION_RULES`）后
+7/12 → 10/12。详见 [REAL-EVAL.md](results/REAL-EVAL.md)。
+
+## 原理
+
+```
+query ──┐
+        ├─ OCR 定位 ─ 分块 ─ BM25+精确串打分 ─ 预算分配 ─ 缩略图 + k 个裁剪 ─ VLM
+image ──┘
+```
+
+1. **OCR 只负责定位，不要求读准**（最终由 VLM 读原分辨率裁剪）。识别在缩到
+   2000px 的图上做，坐标映射回原图；结果按图内容哈希缓存，同图重复提问零成本。
+2. **分块**产出三类候选：表格行（`row`）、段落（`para`）、整幅横条（`band`）。
+3. **打分**用字符 n-gram BM25 + 标识符精确匹配（`A23`、单号这类命中几乎是决定性的），
+   零依赖、可解释。
+4. **预算分配**：缩略图必发（给全局锚点）；主候选必发；分数落差大就不要第二个；
+   超预算先砍第二块，再压缩略图，最后才动裁剪。
+
+## 安装
+
+```powershell
+python -m venv --system-site-packages .venv
+.venv\Scripts\python.exe -m pip install onnxruntime opencv-python-headless pyclipper shapely
+.venv\Scripts\python.exe -m pip install --no-deps rapidocr-onnxruntime
+```
+
+> 本机 pip 镜像在拉 pillow 索引页时会挂住，所以用 `--system-site-packages`
+> 复用基础解释器的 Pillow，并用 `--no-deps` 装 OCR。
+
+## 用法
+
+### Python
+
+```python
+from PIL import Image
+from vbudget import VBudget                      # vbudget/pipeline.py
+from vbudget.client import ChatClient, EndpointConfig
+
+img = Image.open("screenshot.png")
+vb = VBudget()
+plan = vb.plan("图中 A23 这一行的订单号是多少？", img)
+print(plan.describe())          # 1094tok = thumb512 + 3626x112@(0,1610)
+
+with ChatClient(EndpointConfig(base="http://127.0.0.1:8731/v1")) as c:
+    reply = vb.ask(c, img, "图中 A23 这一行的订单号是多少？")
+    print(reply.content, reply.ttft, reply.prompt_tokens)
+```
+
+### 命令行
+
+```powershell
+# 只看计划（不调用模型，纯本地）
+python -m vbudget.cli plan screenshot.png -q "A23 的订单号是多少"
+
+# 端到端
+python -m vbudget.cli ask screenshot.png -q "A23 的订单号是多少"
+```
+
+### HTTP 服务（零额外依赖，DSH 可直接调）
+
+```powershell
+python -m vbudget.service --port 8752
+```
+
+```bash
+curl -s http://127.0.0.1:8752/health
+curl -s -X POST http://127.0.0.1:8752/ask \
+  -H 'Content-Type: application/json' \
+  -d '{"image":"C:/path/shot.png","query":"A23 的订单号是多少？"}'
+```
+
+`image` 支持本地路径、data URL、裸 base64。`/plan` 只返回规划结果不调模型。
+返回体包含 `plan.crops`、`diag.top`（路由 top-3）、`usage`、`timing`，
+方便直接接进 DSH 的工具链做诊断。
+
+## 脚本
+
+| 脚本 | 作用 |
+|---|---|
+| `scripts/verify_estimator.py` | 用 15 个实测点校验 token 公式（应 0 误差） |
+| `scripts/verify_tokens.py` | 扫尺寸反推公式（换模型时用） |
+| `scripts/probe_router.py` | 只看路由：OCR→分块→打分，画 top-3 框 |
+| `scripts/probe_ocr.py` | OCR 冒烟 |
+| `scripts/measure_demo.py` | 单题 B0/B1/B3 对照 + 可视化 |
+| `scripts/bench.py` | 多题跑批，输出 `results/bench.md` / `bench.csv` |
+| `scripts/make_figure.py` | 生成 `sample/compare.png` 对照图 |
+
+## 目录
+
+```
+vbudget/
+  tokens.py     token 估算（smart_resize 复刻）
+  ocr.py        RapidOCR 封装 + 缓存
+  regions.py    行/段/带 三类候选
+  score.py      BM25 + 精确串 + 类型先验
+  policy.py     预算分配
+  render.py     渲染与可视化
+  client.py     OpenAI 兼容客户端（流式计时 + usage）
+  pipeline.py   门面
+  cli.py        命令行
+  service.py    本地 HTTP 服务
+fixtures/       合成测试图
+sample/         对照图等可展示产物
+scripts/        探测与基准
+results/        标定文档与跑批结果
+```
+
+## 已知限制
+
+- **自然照片没有 OCR 文本**，路由会退化。当前只覆盖截图/文档/表格类；
+  照片走 `band` 兜底或降级为均匀降采样。
+- **第二个候选的门控偏松**：分数饱和时会把表头一起选进来（多花 ~130 token）。
+  等 dev 集齐了再调 `second_ratio`。
+- **OCR 单张 4000×3000 约 3–6 秒**（2000px 缩放后 3 秒）。靠缓存摊薄；
+  若要做成在线服务，需要预索引或改用更快的检测模型。
+- 评测集目前只有合成图。真实截图集见 `eval/`（待建）。
+
+## 下一步
+
+1. 真实截图评测集（50 图 × 4 题），替换合成集，出正式结论。
+2. `second_ratio` 在 dev 上扫参。
+3. 服务化：FastAPI `/plan` 与 `/ask`，给 DSH 调用。
+4. L2：在可改的运行时上做 token 级非均匀剪枝（本项目的区域分数可直接当先验）。
