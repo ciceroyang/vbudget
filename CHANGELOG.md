@@ -8,26 +8,35 @@ CLI 的 `--version`、HTTP 服务的 `/health.version` 与 `Server` 头都走同
 
 第一个可以拿给别人装的版本。相对 0.2 的变化：
 
-**对外**
+**对外文档**
 
-- README 重写：顶部是一段 10 秒的主流程动图（`docs/media/hero.gif`），
-  下面先讲清「解决什么问题」，再列能力，然后才是基准数字与用法。
-  动图由 `scripts/make_hero_gif.py` 生成，画面里的 token 数、裁剪框、像素尺寸
-  全部来自真实管线，换图重跑即可得到对应的动图。
-- 对照图从被忽略的 `sample/` 移到入库的 `docs/media/compare.png`，
-  `scripts/make_figure.py` 的默认输出同步改到那里（文档里的图片不该指向一个不入库的路径）。
+- README 拆成中英两份（`README.md` 英文为主，`README.zh-CN.md` 中文），顶部互相链接。
+  两份结构一致：标题 → 主流程动图 → 一句话问题 → 六条能力 → 实测数据 → 用法。
+- 顶部那段 10 秒主流程动图 **中英各一版**（`docs/media/hero.gif` / `hero.zh-CN.gif`），
+  对照图也各一版（`compare.png` / `compare.zh-CN.png`）。
+- 动图与对照图由 `scripts/make_hero_gif.py` / `scripts/make_figure.py` 生成，
+  画面里的 token 数、裁剪框、像素尺寸全部来自真实管线，换图重跑即可复现。
+- 渲染统一走 `scripts/media_kit.py`：2× 超采样后再缩放（中文笔画不再发虚）、
+  跨平台字体查找、统一调色板与栅格、场景间交叉淡入。
+
+**对外行为**
+
+- CLI 增加 `--version`；HTTP 服务 `/health` 增加 `version` 字段；
+- `Server` 头从写死的 `vbudget/0.1.0` 改为读包版本 —— 之前它和实际版本是两回事。
+- 新增 `dist/` 发布产物：`scripts/build_release.py` 在不装 setuptools 的前提下
+  打出 wheel 与 sdist，并把 wheel 解开、从里面 import 一遍做自验。
 
 **仓库卫生**
 
 - 删掉 29 个误提交的 `vbudget-ask-*` 运行目录（每次 `ask` 的临时渲染），并加进 `.gitignore`。
-- `bench/out/`（766 个文件、78 MB 的跑批渲染结果）不再入库：它由 `bench/run_bench.py` 重跑得到，
-  不是需要版本管理的证据；`bench/corpus/` 里的语料与真值清单仍在。
-- 忽略 README 动图的逐帧中间产物 `docs/media/frames/`。
+- `bench/out/`（766 个文件、78 MB 的跑批渲染结果）不再入库：它由 `bench/run_bench.py` 重跑得到。
+  仓库从 126 MB 降到 48.6 MB，`bench/corpus/` 的语料与真值清单仍在。
+- 文档引用的对照图从被忽略的 `sample/` 移到入库的 `docs/media/`。
 
 **不变**
 
-- 依赖、公开 API、CLI 参数、服务端点与 0.2 一致；67 项测试与 `ruff` 全绿。
-- 容差没变：`plan()` 仍是纯本地调用，不发请求；服务端仍无第三方依赖。
+- 依赖、公开 API、CLI 参数与服务端点与 0.2 一致；67 项测试与 `ruff` 全绿。
+- `plan()` 仍是纯本地调用，不发请求；服务端仍无第三方依赖。
 
 ## 0.2.0
 

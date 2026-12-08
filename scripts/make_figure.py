@@ -1,9 +1,10 @@
-"""生成对照图：同一个 token 预算下，B1（均匀降采样）与 B3（查询相关裁剪）
-模型实际看到的内容并排。
+"""生成对照图：同样的视觉 token 预算下，均匀降采样（B1）与查询相关裁剪（B3）
+模型实际看到的画面，中英各一张。
 
-用法：
-    python scripts/make_figure.py --image fixtures/invoice_4000x3000.png \
-        --query "图中 A23 这一行的订单号是多少？" --out docs/media/compare.png
+用法::
+
+    .venv\\Scripts\\python.exe scripts/make_figure.py                 # 中英两版都出
+    .venv\\Scripts\\python.exe scripts/make_figure.py --lang zh
 """
 from __future__ import annotations
 
@@ -11,104 +12,110 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from media_kit import PALETTE as P
+from media_kit import Canvas
 
 from vbudget.pipeline import VBudget
 from vbudget.policy import PolicyParams
 from vbudget.render import render_plan
 from vbudget.tokens import downscale_to_tokens
 
-FONT = r"C:\Windows\Fonts\msyh.ttc"
-FONT_BD = r"C:\Windows\Fonts\msyhbd.ttc"
-BG = (246, 246, 249)
-INK = (28, 28, 34)
-MUTED = (110, 110, 122)
+QUERY = {"zh": "图中 A23 这一行的订单号是多少？", "en": "What is the order number on row A23?"}
+STR = {
+    "zh": {
+        "title": "同一视觉 token 预算，模型实际看到的画面",
+        "query": "查询：{q}",
+        "left": "B1 均匀降采样 · {tok} tok",
+        "right": "B3 查询相关裁剪 · {tok} tok",
+        "note": "左：整页压到 {tok} token，订单号只剩 {g}px 高，会读成别的行；"
+                "右：同样预算，目标行保持原始像素。",
+        "thumb": "缩略图（锚点）",
+        "crop": "目标行（原始像素）",
+    },
+    "en": {
+        "title": "Same vision-token budget, what the model actually sees",
+        "query": "query: {q}",
+        "left": "B1 uniform downscale · {tok} tok",
+        "right": "B3 query-relevant crop · {tok} tok",
+        "note": "left: the whole page squeezed to {tok} tokens — the order number is {g}px tall "
+                "and gets read as another row;   right: same budget, the target row keeps native pixels.",
+        "thumb": "thumbnail (anchor)",
+        "crop": "target row (native pixels)",
+    },
+}
+
 COL_W = 780
-PAD = 28
-HEADER = 96
+PAD = 34
+HEADER = 132
+FOOT = 78
 
 
-def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(FONT_BD if bold else FONT, size)
-
-
-def fit_width(img: Image.Image, w: int) -> Image.Image:
+def fit_w(img: Image.Image, w: int) -> Image.Image:
     s = w / img.width
     return img.resize((w, max(1, int(img.height * s))), Image.LANCZOS)
 
 
-def stack(images: list[Image.Image], w: int, gap: int = 10) -> Image.Image:
-    fitted = [fit_width(i, w) for i in images]
-    h = sum(i.height for i in fitted) + gap * (len(fitted) - 1)
-    sheet = Image.new("RGB", (w, max(1, h)), (255, 255, 255))
-    y = 0
-    for i in fitted:
-        sheet.paste(i, (0, y))
-        y += i.height + gap
-    return sheet
-
-
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--image", required=True)
-    ap.add_argument("--query", default="图中 A23 这一行的订单号是多少？")
-    ap.add_argument("--budget", type=int, default=1600)
-    ap.add_argument("--out", default="docs/media/compare.png")
-    args = ap.parse_args()
-
-    img = Image.open(args.image).convert("RGB")
+def build(img: Image.Image, lang: str, budget: int) -> Image.Image:
+    t = STR[lang]
     vb = VBudget()
-    plan = vb.plan(args.query, img, PolicyParams(budget=args.budget))
-
+    plan = vb.plan(QUERY[lang], img, PolicyParams(budget=budget))
     w1, h1 = downscale_to_tokens(*img.size, plan.est_tokens)
     b1 = img.resize((w1, h1), Image.LANCZOS)
-    b3 = render_plan(img, plan)
+    thumb, *crops = render_plan(img, plan)
 
-    left = fit_width(b1, COL_W)
-    # 右侧：缩略图缩小（它只是定位锚点），目标块占满整列 —— 重点是后者
-    thumb, *crops = b3
-    right_parts = [fit_width(thumb, int(COL_W * 0.45))]
-    right_parts += [fit_width(c, COL_W) for c in crops]
-    gap = 10
-    right = Image.new(
-        "RGB",
-        (COL_W, sum(i.height for i in right_parts) + gap * (len(right_parts) - 1)),
-        (255, 255, 255))
+    left = fit_w(b1, COL_W)
+    parts = [fit_w(thumb, int(COL_W * 0.42))] + [fit_w(c, COL_W) for c in crops]
+    gap = 12
+    right_h = sum(p.height for p in parts) + gap * (len(parts) - 1)
+    right = Image.new("RGB", (COL_W, right_h), (255, 255, 255))
     y = 0
-    for part in right_parts:
-        right.paste(part, (0, y))
-        y += part.height + gap
+    for p in parts:
+        right.paste(p, (0, y))
+        y += p.height + gap
+
+    # B1 里字形还有多高：按 OCR 行高（原图约 28px）乘降采样比例算，不写死一个目测值
+    glyph_px = max(1, round(28 * b1.width / img.width))
 
     body_h = max(left.height, right.height)
     W = PAD * 3 + COL_W * 2
-    H = HEADER + PAD + body_h + PAD + 46
-    canvas = Image.new("RGB", (W, H), BG)
-    d = ImageDraw.Draw(canvas)
+    H = HEADER + body_h + FOOT
+    cv = Canvas(W, H, bg=P["paper"])
+    cv.text((PAD, 30), t["title"], 30, P["ink_dark"], "bold")
+    cv.text((PAD, 74), t["query"].format(q=QUERY[lang]), 18, P["muted"])
+    cv.text((PAD, HEADER - 12), t["left"].format(tok=plan.est_tokens), 20, (190, 60, 40), "bold")
+    cv.text((PAD * 2 + COL_W, HEADER - 12), t["right"].format(tok=plan.est_tokens), 20,
+            (30, 110, 170), "bold")
 
-    d.text((PAD, 24), "同一视觉 token 预算，模型实际看到的画面", font=font(30, True), fill=INK)
-    d.text((PAD, 66), f"查询：{args.query}", font=font(18), fill=MUTED)
+    top = HEADER + 22
+    cv.paste_at(left, (PAD, top))
+    cv.paste_at(right, (PAD * 2 + COL_W, top))
+    cv.text((PAD, H - 52), t["note"].format(tok=plan.est_tokens, g=glyph_px), 17, P["muted"])
+    print(f"[{lang}] plan={plan.describe()} canvas={W}x{H}")
+    return cv.finish()
 
-    d.text((PAD, HEADER), f"B1 均匀降采样 · {plan.est_tokens} tok",
-           font=font(20, True), fill=(190, 60, 40))
-    d.text((PAD * 2 + COL_W, HEADER), f"B3 查询相关裁剪 · {plan.est_tokens} tok",
-           font=font(20, True), fill=(30, 110, 170))
 
-    top = HEADER + 34
-    canvas.paste(left, (PAD, top))
-    canvas.paste(right, (PAD * 2 + COL_W, top))
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--image", default=str(ROOT / "fixtures" / "invoice_4000x3000.png"))
+    ap.add_argument("--budget", type=int, default=1600)
+    ap.add_argument("--lang", choices=["zh", "en", "both"], default="both")
+    args = ap.parse_args()
 
-    note = ("左：整页缩到 1100 token，单号被压成 8px，读成别的行；"
-            "右：同样预算，目标行保持原始像素。")
-    d.text((PAD, H - 38), note, font=font(17), fill=MUTED)
-
-    p = Path(args.out)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    canvas.save(p)
-    print(f"计划 {plan.describe()}")
-    print(f"输出 {p}  ({canvas.width}x{canvas.height})")
+    img = Image.open(args.image).convert("RGB")
+    for lang in (["zh", "en"] if args.lang == "both" else [args.lang]):
+        suffix = "" if lang == "en" else ".zh-CN"
+        out = ROOT / "docs" / "media" / f"compare{suffix}.png"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        build(img, lang, args.budget).save(out)
+        print(f"  -> {out.name}  {out.stat().st_size / 1024:.0f} KB")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

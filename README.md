@@ -1,96 +1,100 @@
 # vbudget
 
-![vbudget 主流程：一张 4000×3000 的长截图，只把缩略图和目标行的原始像素发给模型](docs/media/hero.gif)
+![vbudget in one clip: a 4000×3000 screenshot, but only the thumbnail and the target row's native pixels reach the model](docs/media/hero.gif)
 
-*一张 4000×3000 的长截图：整图要 3521 个视觉 token，vbudget 只发 648 个 —— 要问的那一行仍是原始像素。*
+*A 4000×3000 screenshot costs 3521 vision tokens as a whole. vbudget sends 648 — and the line you asked about still arrives at native resolution.*
 
-## 它解决什么
+**English** | [中文](README.zh-CN.md)
 
-**把整张长截图送进本地多模态模型时，引擎会先把它压到 1920² 以内（4000×3000 实际只看到 2208×1632），
-截图里的小字——单号、金额、时间——正好在这一步被压糊，模型开始读错；而整图的信息量对一次具体提问来说，
-绝大部分是这次用不到的。**
+## The problem
 
-vbudget 不改推理引擎，只在发图之前决定「发什么图」：
+**Hand a long screenshot to a local multimodal model and the engine first shrinks it to fit 1920² (a 4000×3000 page becomes 2208×1632). The small type — order numbers, amounts, timestamps — is exactly what gets destroyed in that step, so the model starts misreading it; and most of the page was never needed to answer one question anyway.**
 
-- **按查询选区** —— OCR 只负责定位（不要求读准），行/段/横条三类候选由 BM25 + 标识符精确匹配打分，`A23` 这类精确串几乎是决定性的
-- **只发两张图** —— 一张缩略图当全局锚点，加一块目标区域的原分辨率裁剪；本仓库 fixture 上合计 **648 tok**（整图 3521）
-- **按图大小自适应** —— ≤ 5.5 MP 直接均匀降采样，省掉 OCR 的 3–6 秒；超过才走定位裁剪，小图上没有副作用
-- **对照实验说话** —— 同预算的均匀降采样 **8 题对 2 题**，vbudget **8 题对 8 题**（同一张图、同一批问题）
-- **三种接法** —— Python 库 / `python -m vbudget.cli` / 本地 HTTP 服务（`/plan`、`/ask`），服务端零额外依赖
-- **纯本地** —— 不联网、不传图；OCR 结果按图内容哈希缓存，同一张图重复提问不再付识别成本
+vbudget does not touch the inference engine. It decides *what to send* before the call:
 
-## 实测结果
+- **Select by query** — OCR only locates (it does not have to read correctly); row/paragraph/band candidates are scored with BM25 plus exact identifier matching, where a token like `A23` is nearly decisive
+- **Send two images** — one thumbnail as a global anchor plus the target region at native resolution; 648 tokens in total on this repo's fixture (3521 for the whole page)
+- **Adapt to image size** — at or below 5.5 MP it just downscales uniformly and skips OCR entirely (saving its 3–6 s); above that it locates and crops, so small images pay nothing
+- **Prove it against a control** — uniform downscale at the *same* budget answers **2 of 8**; vbudget answers **8 of 8** on the same image and the same questions
+- **Three ways in** — Python library, `python -m vbudget.cli`, or a local HTTP service (`/plan`, `/ask`) with no extra server dependencies
+- **Local only** — no network, no image leaves the machine; OCR results are cached by image content, so asking again costs nothing
 
-所有数字都能用本仓库的命令复现；方法与局限见 [bench/RESULTS.md](bench/RESULTS.md)、
-[results/ADAPTIVE.md](results/ADAPTIVE.md)、[results/CLIFF.md](results/CLIFF.md)。
+## Measured results
 
-**受控基准（32 页 / 96 题，真值由构造保证）—— 悬崖区（>3.69 MP）：**
+Every number below is reproducible from this repository; methods and limits are in
+[bench/RESULTS.md](bench/RESULTS.md), [results/ADAPTIVE.md](results/ADAPTIVE.md) and
+[results/CLIFF.md](results/CLIFF.md).
 
-| 配置 | 正确 | 视觉 token(中位) | total p50 |
+![Same token budget, what the model actually sees](docs/media/compare.png)
+
+**Controlled corpus (32 pages / 96 questions, ground truth by construction) — cliff region (>3.69 MP):**
+
+| configuration | correct | vision tokens (median) | total p50 |
 |---|---|---|---|
-| 整图 | 47/72 | 3552 | 7.20s |
-| 均匀降采样 | 16/72 | 1200 | 2.07s |
-| **按查询裁剪** | **72/72** | **373** | **0.90s** |
+| whole image | 47/72 | 3552 | 7.20 s |
+| uniform downscale | 16/72 | 1200 | 2.07 s |
+| **query-relevant crop** | **72/72** | **373** | **0.90 s** |
 
-安全区（≤3.69 MP）三者打平（23/24），说明自适应在不需要裁剪时确实退化成降采样。
+Safe region (≤3.69 MP) is a three-way tie (23/24): the adaptive path really does degrade to downscaling when cropping is unnecessary.
 
-**真实截图（QQ 导出，12 题）：**
+**Real screenshots (QQ export, 12 questions):**
 
-| 配置 | 正确 | 视觉 token(中位) | TTFT p50 | total p50 |
+| configuration | correct | vision tokens (median) | TTFT p50 | total p50 |
 |---|---|---|---|---|
-| B0 整图 | **12/12** | 3480 | 1.13s | 6.11s |
-| B1 均匀降采样 | 8/12 | 883 | 1.05s | 1.53s |
-| B3 查询相关裁剪 | 10/12 | 886 | 1.05s | 1.44s |
+| B0 whole image | **12/12** | 3480 | 1.13 s | 6.11 s |
+| B1 uniform downscale | 8/12 | 883 | 1.05 s | 1.53 s |
+| B3 query-relevant crop | 10/12 | 886 | 1.05 s | 1.44 s |
 
-同预算下 8/12 → 10/12，相对整图省 3.9× token、快 4.2×。
+At the same budget, 8/12 → 10/12, and 3.9× fewer tokens / 4.2× faster than the whole image.
 
-**合成订单截图（8 题，专考长数字串）：**
+**Synthetic order screenshots (8 questions, long digit strings):**
 
-| 配置 | 正确 | 视觉 token | TTFT p50 | total p50 |
+| configuration | correct | vision tokens | TTFT p50 | total p50 |
 |---|---|---|---|---|
-| B0 整图 | 8/8 | 3521 | 1.28s | 6.53s |
-| B1 均匀降采样（同预算） | **2/8** | 1104 | 1.06s | 1.96s |
-| **B3 查询相关裁剪** | **8/8** | **1094** | 1.07s | **1.68s** |
+| B0 whole image | 8/8 | 3521 | 1.28 s | 6.53 s |
+| B1 uniform downscale (same budget) | **2/8** | 1104 | 1.06 s | 1.96 s |
+| **B3 query-relevant crop** | **8/8** | **1094** | 1.07 s | **1.68 s** |
 
-B1 的典型错误是把 `NO-20261208-4412` 读成 `NO.20261108.4431` —— 分辨率损失直接变成事实性错误。
+B1's typical error is reading `NO-20261208-4412` as `NO.20261108.4431` — a resolution loss that becomes a factual error.
 
-> 这张表的意义不在数字大小，而在**对照**：只跟「整图」比，谁都知道省 token 会快；
-> 只有跟「同预算的均匀降采样」比，才能说明「查询相关地看」真的有用。
+> The point of that table is the **control**, not the size of the number: beating "whole image" on tokens is trivial;
+> only beating "uniform downscale at the same budget" shows that looking *where the query points* is what helps.
 
-真实截图那一轮还暴露了一个合成数据测不出的盲区：**位置指代**查询（「右下角任务栏显示的时间是几点」）
-里没有任何查询词，BM25 完全无能为力；加上位置先验（`score.REGION_RULES`）后 7/12 → 10/12。
-详见 [results/REAL-EVAL.md](results/REAL-EVAL.md)。
+The real-screenshot round also exposed a blind spot synthetic data cannot produce: **positional reference**
+("what time does the taskbar show in the bottom right") has no query terms at all, and BM25 is helpless against it.
+A positional prior (`score.REGION_RULES`) took it from 7/12 to 10/12 — see [results/REAL-EVAL.md](results/REAL-EVAL.md).
 
-## 原理
+## How it works
 
 ```
 query ──┐
-        ├─ OCR 定位 ─ 分块 ─ BM25+精确串打分 ─ 预算分配 ─ 缩略图 + k 个裁剪 ─ VLM
+        ├─ OCR locate ─ block ─ BM25 + exact match ─ budget ─ thumbnail + k crops ─ VLM
 image ──┘
 ```
 
 ```
-像素 <= 5.5 MP -> 整图降采样（省 OCR，保上下文）
-像素  > 5.5 MP -> OCR 定位 + 横带锚点 + 目标裁剪（避分辨率悬崖）
+pixels <= 5.5 MP -> uniform downscale (skip OCR, keep context)
+pixels  > 5.5 MP -> OCR locate + band anchor + target crop (avoid the resolution cliff)
 ```
 
-1. **OCR 只负责定位，不要求读准**（最终由 VLM 读原分辨率裁剪）。识别在缩到 2000px 的图上做，
-   坐标映射回原图；结果按图内容哈希缓存，同图重复提问零成本。
-2. **分块**产出三类候选：表格行（`row`）、段落（`para`）、整幅横条（`band`）。
-3. **打分**用字符 n-gram BM25 + 标识符精确匹配（`A23`、单号这类命中几乎是决定性的），零依赖、可解释。
-4. **预算分配**：缩略图必发（给全局锚点）；主候选必发；分数落差大就不要第二个；
-   超预算先砍第二块，再压缩略图，最后才动裁剪。
+1. **OCR only locates, it never has to be right** (the VLM reads the native-resolution crop). Recognition runs
+   on an image scaled to 2000 px, coordinates are mapped back, and results are cached by image hash.
+2. **Blocking** yields three candidate kinds: table rows (`row`), paragraphs (`para`), full-width bands (`band`).
+3. **Scoring** is character n-gram BM25 plus exact identifier matching — zero dependencies, explainable.
+4. **Budgeting**: the thumbnail is always sent (global anchor), the top block is always sent, a second block is
+   dropped when the score gap is large, and an over-budget plan first drops the second block, then shrinks the
+   thumbnail, and only then touches the crop.
 
-## 安装
+## Install
 
-只当库用（Pillow 够跑 `plan`，OCR 另外装）：
+Library only (Pillow is enough to run `plan`; OCR is an extra):
 
 ```powershell
 python -m venv --system-site-packages .venv
 .venv\Scripts\python.exe -m pip install -e ".[ocr]"
 ```
 
-离线装打好的发布包（`dist/` 由 `scripts/build_release.py` 生成并自验）：
+Install the built release offline (`dist/` comes from `scripts/build_release.py`, which verifies itself):
 
 ```powershell
 .venv\Scripts\python.exe scripts/build_release.py --verify
@@ -98,10 +102,10 @@ python -m pip install --no-index --no-deps dist/vbudget-0.3.0-py3-none-any.whl
 vbudget --version        # vbudget, version 0.3.0
 ```
 
-> 本机 pip 镜像在拉 pillow 索引页时会挂住，所以用 `--system-site-packages` 复用基础解释器的 Pillow，
-> OCR 依赖用 `--no-deps` 单独装。见 `results/CALIBRATION.md`。
+> The local pip mirror hangs on Pillow's index page, hence `--system-site-packages` to reuse the base
+> interpreter's Pillow and `--no-deps` for the OCR stack. See `results/CALIBRATION.md`.
 
-## 用法
+## Usage
 
 ### Python
 
@@ -112,25 +116,25 @@ from vbudget.client import ChatClient, EndpointConfig
 
 img = Image.open("screenshot.png")
 vb = VBudget()
-plan = vb.plan("图中 A23 这一行的订单号是多少？", img)
+plan = vb.plan("What is the order number on row A23?", img)
 print(plan.describe())          # 648tok = thumb512 + 3628x112@1610
 
 with ChatClient(EndpointConfig(base="http://127.0.0.1:8731/v1")) as c:
-    reply = vb.ask(c, img, "图中 A23 这一行的订单号是多少？")
+    reply = vb.ask(c, img, "What is the order number on row A23?")
     print(reply.content, reply.ttft, reply.prompt_tokens)
 ```
 
-### 命令行
+### Command line
 
 ```powershell
-# 只看计划（不调用模型，纯本地）
-python -m vbudget.cli plan screenshot.png -q "A23 的订单号是多少"
+# plan only (local, no model call)
+python -m vbudget.cli plan screenshot.png -q "What is the order number on row A23?"
 
-# 端到端
-python -m vbudget.cli ask screenshot.png -q "A23 的订单号是多少"
+# end to end
+python -m vbudget.cli ask screenshot.png -q "What is the order number on row A23?"
 ```
 
-### HTTP 服务（零额外依赖，DSH 可直接调）
+### HTTP service (no extra dependencies)
 
 ```powershell
 python -m vbudget.service --port 8752
@@ -140,50 +144,52 @@ python -m vbudget.service --port 8752
 curl -s http://127.0.0.1:8752/health
 curl -s -X POST http://127.0.0.1:8752/ask \
   -H 'Content-Type: application/json' \
-  -d '{"image":"C:/path/shot.png","query":"A23 的订单号是多少？"}'
+  -d '{"image":"C:/path/shot.png","query":"What is the order number on row A23?"}'
 ```
 
-`image` 支持本地路径、data URL、裸 base64。`/plan` 只返回规划结果不调模型。
-返回体包含 `plan.crops`、`diag.top`（路由 top-3）、`usage`、`timing`，方便直接接进 DSH 的工具链做诊断。
+`image` accepts a local path, a data URL, or bare base64. `/plan` returns the planning result without calling a
+model. Responses carry `plan.crops`, `diag.top` (routing top-3), `usage` and `timing`, so the service can be wired
+straight into a tool chain for diagnostics.
 
-## 脚本
+## Scripts
 
-| 脚本 | 作用 |
+| script | what it does |
 |---|---|
-| `scripts/make_hero_gif.py` | 生成 README 顶部的主流程动图与封面图（数据全部来自真实管线） |
-| `scripts/make_figure.py` | 生成 `docs/media/compare.png` 对照图 |
-| `scripts/verify_estimator.py` | 用 15 个实测点校验 token 公式（应 0 误差） |
-| `scripts/verify_tokens.py` | 扫尺寸反推公式（换模型时用） |
-| `scripts/probe_router.py` | 只看路由：OCR→分块→打分，画 top-3 框 |
-| `scripts/probe_ocr.py` | OCR 冒烟 |
-| `scripts/measure_demo.py` | 单题 B0/B1/B3 对照 + 可视化 |
-| `scripts/bench.py` | 多题跑批，输出 `results/bench.md` / `bench.csv` |
+| `scripts/make_hero_gif.py` | builds the hero clip and poster (both languages, every number from the real pipeline) |
+| `scripts/make_figure.py` | builds the B1/B3 comparison figure (both languages) |
+| `scripts/build_release.py` | builds and verifies the wheel and sdist without setuptools |
+| `scripts/verify_estimator.py` | checks the token formula against 15 measured points (expects 0 error) |
+| `scripts/verify_tokens.py` | sweeps sizes to re-derive the formula (use when swapping engines) |
+| `scripts/probe_router.py` | routing only: OCR → blocks → scoring, draws the top-3 boxes |
+| `scripts/probe_ocr.py` | OCR smoke test |
+| `scripts/measure_demo.py` | single-question B0/B1/B3 comparison with visualisation |
+| `scripts/bench.py` | batch runs, writes `results/bench.md` / `bench.csv` |
 
-## 目录
+## Layout
 
 ```
 vbudget/
-  tokens.py     token 估算（smart_resize 复刻）
-  ocr.py        RapidOCR 封装（分块 + 缓存）
-  regions.py    行/段/带 三类候选
-  score.py      BM25 + 精确串 + 位置先验
-  policy.py     尺寸决策 / 横带锚点 / 预算分配
-  render.py     渲染与可视化
-  client.py     OpenAI 兼容客户端（流式计时 + usage）
-  pipeline.py   门面（VBudget）
-  cli.py        命令行
-  service.py    本地 HTTP 服务
-tests/          67 项 pytest（估算/分块/打分/策略/渲染/客户端/服务）
-fixtures/       合成测试图
-docs/media/     README 用的动图与对照图（由 scripts/ 生成）
-bench/          受控基准语料与跑批脚本
-eval/           真实截图评测（raw/ 不入库，含个人信息；two_phase.py 是主入口）
-results/        标定与评测结论
-PLAN.md         原始方案存档 + 方案与实现的逐项对照
-CHANGELOG.md    版本变更
+  tokens.py     token estimation (smart_resize reproduction)
+  ocr.py        RapidOCR wrapper (blocking + cache)
+  regions.py    row / paragraph / band candidates
+  score.py      BM25 + exact match + positional prior
+  policy.py     size decision / band anchor / budget allocation
+  render.py     rendering and visualisation
+  client.py     OpenAI-compatible client (stream timing + usage)
+  pipeline.py   facade (VBudget)
+  cli.py        command line
+  service.py    local HTTP service
+tests/          67 pytest cases (estimator/blocking/scoring/policy/render/client/service)
+fixtures/       synthetic test image
+docs/media/     hero clip + comparison figure used by the READMEs (generated by scripts/)
+bench/          controlled corpus and batch scripts
+eval/           real-screenshot evaluation (raw/ not committed: it holds personal data)
+results/        calibration and evaluation conclusions
+PLAN.md         original plan plus a point-by-point comparison with the implementation
+CHANGELOG.md    version history
 ```
 
-## 开发
+## Development
 
 ```powershell
 python -m venv --system-site-packages .venv
@@ -192,27 +198,28 @@ python -m venv --system-site-packages .venv
 .venv\Scripts\python.exe -m ruff check vbudget tests eval scripts
 ```
 
-测试覆盖：token 估算（15 个实测量逐个精确匹配）、行聚合、打分与位置先验、
-策略决策与预算降级、渲染锚点、客户端（mock 端点：流式计时 / usage / 多图计数）、
-HTTP 服务（/health、/plan、/ask、错误码）。
+Coverage: token estimation (15 measured points, each matched exactly), row aggregation, scoring and the positional
+prior, policy decisions and budget degradation, render anchors, the client (mock endpoint: streaming timings, usage,
+multi-image counts) and the HTTP service (`/health`, `/plan`, `/ask`, error codes).
 
-## 已知限制
+## Known limits
 
-- **自然照片没有 OCR 文本**，路由会退化。当前只覆盖截图/文档/表格类；
-  照片走 `band` 兜底或降级为均匀降采样。
-- **第二个候选的门控偏松**：分数饱和时会把表头一起选进来（多花 ~130 token）。
-  等 dev 集齐了再调 `second_ratio`。
-- **OCR 单张 4000×3000 约 3–6 秒**（2000px 缩放后 3 秒）。靠缓存摊薄；
-  若要做成在线服务，需要预索引或改用更快的检测模型。
-- **位置先验是规则表**（`score.REGION_RULES`），只覆盖「右下角/左上角」这类说法，不是通用空间推理。
+- **Photos have no OCR text**, so routing degrades. Only screenshots, documents and tables are covered today;
+  photos fall back to `band` or to uniform downscale.
+- **The second candidate is gated loosely**: when scores saturate, a header row sneaks in (about 130 extra tokens).
+  `second_ratio` needs tuning once a dev split exists.
+- **OCR costs 3–6 s on a 4000×3000 image** (about 3 s once scaled to 2000 px). Caching amortises it; an online
+  service would need pre-indexing or a faster detector.
+- **The positional prior is a rule table** (`score.REGION_RULES`) covering phrasings like "bottom right" / "top left",
+  not general spatial reasoning.
 
-## 下一步
+## Next
 
-1. 真实截图评测集扩到 50 图 × 4 题，替换合成集，出正式结论。
-2. `second_ratio` 在 dev 上扫参。
-3. 服务化：换成常驻进程 + 预索引，把 OCR 的 3–6 秒移出请求路径。
-4. L2：在可改的运行时上做 token 级非均匀剪枝（本项目的区域分数可直接当先验）。
+1. Grow the real-screenshot evaluation to 50 images × 4 questions and retire the synthetic set.
+2. Sweep `second_ratio` on a dev split.
+3. Service-ise properly: a resident process with a pre-built index, taking OCR out of the request path.
+4. L2: token-level non-uniform pruning on an engine we control (this project's region scores are the prior).
 
-## 许可
+## License
 
 MIT

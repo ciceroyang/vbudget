@@ -53,6 +53,6 @@ ignore = ["E501", "E741", "RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 # 开发脚本允许分号连写与宽泛异常捕获
-"scripts/*" = ["E702"]
+"scripts/*" = ["E702", "E402"]
 "eval/*" = ["E702"]
 "tests/*" = ["E702"]
