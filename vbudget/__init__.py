@@ -6,7 +6,12 @@
 """
 from .tokens import VisionSpec, image_tokens, smart_resize
 
-__version__ = "0.1.0"
+try:                                   # 与 pyproject 单一来源，避免版本号漂移
+    from importlib.metadata import version as _pkg_version
+
+    __version__ = _pkg_version("vbudget")
+except Exception:                      # 未安装（直接跑源码）时的兜底
+    __version__ = "0.2.0"
 
 __all__ = ["PolicyParams", "VBudget", "VisionSpec", "image_tokens", "smart_resize"]
 
