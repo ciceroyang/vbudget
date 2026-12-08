@@ -17,10 +17,10 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from bench.run_bench import CORPUS, WORK, canon, hit  # noqa: E402
-from vbudget.pipeline import VBudget  # noqa: E402
-from vbudget.policy import PolicyParams  # noqa: E402
-from vbudget.render import render_plan  # noqa: E402
+from bench.run_bench import CORPUS, WORK, hit
+from vbudget.pipeline import VBudget
+from vbudget.policy import PolicyParams
+from vbudget.render import render_plan
 
 # 12 页，覆盖三种长度与两种字号
 PAGES = ["page01", "page09", "page13", "page17", "page21"]
@@ -66,7 +66,7 @@ def main() -> None:
                     try:
                         r = client.ask_images(paths, it["query"] + TERSE,
                                               max_tokens=args.max_tokens, temperature=0.0)
-                    except Exception as exc:  # noqa: BLE001
+                    except Exception as exc:
                         print(f"  {it['id']} b{budget} FAILED: {exc}")
                         continue
                     rows.append({
