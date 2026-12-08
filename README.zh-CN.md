@@ -87,7 +87,14 @@ image ──┘
 
 ## 安装
 
-只当库用（Pillow 够跑 `plan`，OCR 另外装）：
+```powershell
+pip install vbudget            # 核心：规划 / 渲染 / demo，不含 OCR
+pip install "vbudget[ocr]"     # 需要 OCR 定位时才装（numpy + rapidocr）
+```
+
+> 没装 OCR 就调 `plan` / `demo` 时，会直接告诉你该装哪一条，而不是抛一个 numpy 的裸报错。
+
+源码开发（本机 pip 镜像会挂，所以复用基础解释器的 Pillow）：
 
 ```powershell
 python -m venv --system-site-packages .venv

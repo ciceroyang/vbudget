@@ -87,7 +87,15 @@ pixels  > 5.5 MP -> OCR locate + band anchor + target crop (avoid the resolution
 
 ## Install
 
-Library only (Pillow is enough to run `plan`; OCR is an extra):
+```powershell
+pip install vbudget            # core: plan / render / demo, no OCR
+pip install "vbudget[ocr]"     # add OCR locating (numpy + rapidocr)
+```
+
+> Without the OCR extra, `plan` / `demo` tell you exactly which command to run instead of
+> failing with a bare numpy import error.
+
+From source (the local pip mirror hangs, so reuse the base interpreter's Pillow):
 
 ```powershell
 python -m venv --system-site-packages .venv

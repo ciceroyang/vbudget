@@ -14,8 +14,20 @@ from collections.abc import Iterable, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-import numpy as np
 from PIL import Image, ImageOps
+
+_OCR_HINT = (
+    'OCR needs the optional dependencies: pip install "vbudget[ocr]"'
+)
+
+
+def _require_ocr() -> None:
+    """OCR 是可选依赖。缺了要给出能照做的提示，而不是一个 numpy 的裸报错。"""
+    for module in ("numpy", "rapidocr_onnxruntime"):
+        try:
+            __import__(module)
+        except ModuleNotFoundError as exc:
+            raise ModuleNotFoundError(_OCR_HINT) from exc
 
 DEFAULT_MAX_SIDE = 2000
 DEFAULT_MIN_SCORE = 0.45
@@ -68,6 +80,7 @@ class OcrEngine:
     def __init__(self, max_side: int = DEFAULT_MAX_SIDE,
                  min_score: float = DEFAULT_MIN_SCORE,
                  cache_dir: str | Path | None = ".cache/ocr") -> None:
+        _require_ocr()
         from rapidocr_onnxruntime import RapidOCR
 
         self._impl = RapidOCR()
@@ -172,6 +185,8 @@ class OcrEngine:
         scale = min(1.0, self.max_side / max(src_w, src_h)) if scale == 1.0 else scale
         work = img if scale >= 1.0 else img.resize(
             (max(1, int(src_w * scale)), max(1, int(src_h * scale))), Image.LANCZOS)
+        import numpy as np
+
         arr = np.array(work.convert("RGB"))[:, :, ::-1]  # RGB -> BGR，RapidOCR 期望 BGR
 
         result, _ = self._impl(arr)
@@ -193,6 +208,8 @@ class OcrEngine:
 
 
 def _is_dark(img: Image.Image) -> bool:
+    import numpy as np
+
     small = img.convert("L").resize((64, 64))
     return float(np.asarray(small).mean()) < 110.0
 

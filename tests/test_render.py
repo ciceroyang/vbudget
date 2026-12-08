@@ -71,3 +71,22 @@ def test_demo_figure_is_a_side_by_side(tmp_path) -> None:
     with Image.open(out) as im:
         assert im.width > im.height, "对照图应该是横的"
         assert im.width >= 400, "两列 + 间距"
+
+
+def test_ocr_does_not_import_numpy_at_module_level() -> None:
+    """numpy 是 [ocr] extra，不能在顶层导入：否则 `pip install vbudget` 后命令直接起不来。"""
+    import ast
+    from pathlib import Path
+
+    import vbudget
+
+    src = Path(vbudget.__file__).parent / "ocr.py"
+    tree = ast.parse(src.read_text(encoding="utf-8"))
+    module_level = set()
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            module_level.update(alias.name.split(".")[0] for alias in node.names)
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            module_level.add(node.module.split(".")[0])
+    assert "numpy" not in module_level
+    assert "rapidocr_onnxruntime" not in module_level
