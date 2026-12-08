@@ -13,14 +13,32 @@ def blk(text: str, x0: float, y0: float, x1: float, y1: float,
 def test_tokenize_keeps_identifiers() -> None:
     toks = tokenize("图中 A23 这一行的订单号 NO-20261208-4422")
     assert "a23" in toks
-    assert "no" in toks
-    assert any(t.isdigit() for t in toks)
+    # 带连字符的标识符整串保留，不再拆成 "no" + "20261208" + "4422"
+    assert "no-20261208-4422" in toks
+    # 数字现在只出现在标识符内部，不再有独立的数字 token
+    assert any(ch.isdigit() for t in toks for ch in t)
 
 
 def test_ascii_tokens_keeps_ip_and_port_whole() -> None:
     assert ascii_tokens("A23 是 1 个") == ["a23"]
     # 回归：早期正则会把它拆成 ["127.0", "0.1", "9931"]，导致地址类查询匹配不上
     assert ascii_tokens("127.0.0.1:9931") == ["127.0.0.1:9931"]
+
+
+def test_hyphenated_id_kept_whole() -> None:
+    """回归：T-2026-10417 曾被拆成 ["2026", "10417"]，
+    而 2026 在每一行（含提交时间）都出现，精确奖励被平摊到所有行，
+    排序退化成「哪个块含『金额』两个字」——表头因此胜出。"""
+    assert ascii_tokens("工单 T-2026-10417 的金额是多少？") == ["t-2026-10417"]
+
+
+def test_rare_identifier_beats_common_year() -> None:
+    header = blk("工单号 项目 金额 状态 提交时间", 0, 0, 2000, 40)
+    rows = [blk(f"T-2026-{10400 + i} 项目{i} {100 + i}.00 待审核 2026-12-01",
+                0, 100 + i * 50, 2000, 140 + i * 50) for i in range(20)]
+    ranked = score_blocks("工单 T-2026-10417 的金额是多少？", [header] + rows)
+    assert "T-2026-10417" in ranked[0].block.text
+    assert ranked[0].block.text != header.text
 
 
 def test_exact_identifier_wins() -> None:

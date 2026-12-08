@@ -9,8 +9,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from collections.abc import Iterable, Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageOps
@@ -64,7 +66,8 @@ def image_key(img: Image.Image) -> str:
 
 class OcrEngine:
     def __init__(self, max_side: int = DEFAULT_MAX_SIDE,
-                 min_score: float = DEFAULT_MIN_SCORE) -> None:
+                 min_score: float = DEFAULT_MIN_SCORE,
+                 cache_dir: str | Path | None = ".cache/ocr") -> None:
         from rapidocr_onnxruntime import RapidOCR
 
         self._impl = RapidOCR()
@@ -72,6 +75,10 @@ class OcrEngine:
         self.min_score = min_score
         self._cache: dict[str, list[OcrLine]] = {}
         self.cache_hits = 0
+        # 磁盘缓存：同一张图第二次跑规划时省掉几秒到十几秒的识别
+        self.cache_dir = Path(cache_dir) if cache_dir else None
+        if self.cache_dir:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
 
     # ---------- 对外 ----------
 
@@ -81,6 +88,12 @@ class OcrEngine:
             self.cache_hits += 1
             return self._cache[key]
 
+        cached = self._load_disk(key)
+        if cached is not None:
+            self.cache_hits += 1
+            self._cache[key] = cached
+            return cached
+
         lines = self._read_scaled(img)
         if len(lines) < 3 and _is_dark(img):
             # 暗色主题：反色后重试，取识别更多的一次
@@ -89,7 +102,38 @@ class OcrEngine:
             if len(alt) > len(lines):
                 lines = alt
         self._cache[key] = lines
+        self._save_disk(key, lines)
         return lines
+
+    # ---------- 磁盘缓存 ----------
+
+    def _disk_path(self, key: str) -> Path | None:
+        if not self.cache_dir:
+            return None
+        return self.cache_dir / f"{key.split('|')[0]}.json"
+
+    def _load_disk(self, key: str) -> list[OcrLine] | None:
+        p = self._disk_path(key)
+        if not p or not p.exists():
+            return None
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            return None
+        if raw.get("max_side") != self.max_side:
+            return None
+        return [OcrLine(**d) for d in raw["lines"]]
+
+    def _save_disk(self, key: str, lines: list[OcrLine]) -> None:
+        p = self._disk_path(key)
+        if not p:
+            return
+        payload = {"max_side": self.max_side,
+                   "lines": [asdict(line) for line in lines]}
+        try:
+            p.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        except OSError:
+            pass          # 缓存失败不影响主流程
 
     # ---------- 内部 ----------
 

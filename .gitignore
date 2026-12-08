@@ -22,3 +22,7 @@ results/*.json
 
 # 真实截图不入库：里面有手机号、聊天内容等个人信息
 eval/raw/
+
+# 测试临时产物与 OCR 缓存
+pytest-of-*/
+.cache/

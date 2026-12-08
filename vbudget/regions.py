@@ -113,11 +113,16 @@ def build_blocks(lines: Sequence[OcrLine], width: int, height: int,
         merged: list[Block] = []
         cur = row_blocks[0]
         last_h = cur.h            # 用「上一行」的高度做基准，不用并集高度
+        cur_single = cur.n_lines == 1
         for b in row_blocks[1:]:
             gap = b.y0 - cur.y1
             x_overlap = min(cur.x1, b.x1) - max(cur.x0, b.x0)
             overlap_ratio = max(0.0, x_overlap) / max(1e-6, min(cur.w, b.w))
-            if gap <= 0.45 * min(last_h, b.h) and overlap_ratio >= 0.5:
+            # 只合并「单列」的相邻行：多列行（表格行、键值对）本来就是独立记录，
+            # 合并会把 55 行并成几个大块，检索时整块命中，定位精度直接归零。
+            if (cur_single and b.n_lines == 1
+                    and gap <= 0.45 * min(last_h, b.h)
+                    and overlap_ratio >= 0.5):
                 cur = Block(
                     text=cur.text + " " + b.text,
                     x0=min(cur.x0, b.x0), y0=min(cur.y0, b.y0),
@@ -126,6 +131,7 @@ def build_blocks(lines: Sequence[OcrLine], width: int, height: int,
             else:
                 merged.append(cur)
                 cur = b
+            cur_single = b.n_lines == 1
             last_h = b.h
         merged.append(cur)
         blocks.extend(merged)

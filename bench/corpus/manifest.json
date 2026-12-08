@@ -1,0 +1,1254 @@
+{
+ "width_default": 2560,
+ "max_pixels": 3686400,
+ "pages": [
+  {
+   "id": "page01",
+   "file": "html/page01.html",
+   "width": 2560,
+   "height": 3182,
+   "font_px": 22,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10067",
+     "amount": "2437.55",
+     "status": "已驳回",
+     "y0": 627,
+     "y1": 680
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10194",
+     "amount": "32938.84",
+     "status": "处理中",
+     "y0": 1580,
+     "y1": 1633
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10315",
+     "amount": "87543.89",
+     "status": "待审核",
+     "y0": 2533,
+     "y1": 2586
+    }
+   ],
+   "image": "bench/corpus/img/page01.png",
+   "row_h_actual": 52.95,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page02",
+   "file": "html/page02.html",
+   "width": 2560,
+   "height": 3182,
+   "font_px": 22,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10067",
+     "amount": "71333.54",
+     "status": "已通过",
+     "y0": 627,
+     "y1": 680
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10192",
+     "amount": "85298.47",
+     "status": "处理中",
+     "y0": 1580,
+     "y1": 1633
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10318",
+     "amount": "74622.33",
+     "status": "处理中",
+     "y0": 2533,
+     "y1": 2586
+    }
+   ],
+   "image": "bench/corpus/img/page02.png",
+   "row_h_actual": 52.95,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page03",
+   "file": "html/page03.html",
+   "width": 2560,
+   "height": 3182,
+   "font_px": 22,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10063",
+     "amount": "72091.59",
+     "status": "待审核",
+     "y0": 627,
+     "y1": 680
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10192",
+     "amount": "2302.81",
+     "status": "已驳回",
+     "y0": 1580,
+     "y1": 1633
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10319",
+     "amount": "74187.24",
+     "status": "已通过",
+     "y0": 2533,
+     "y1": 2586
+    }
+   ],
+   "image": "bench/corpus/img/page03.png",
+   "row_h_actual": 52.95,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page04",
+   "file": "html/page04.html",
+   "width": 2560,
+   "height": 3182,
+   "font_px": 22,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10067",
+     "amount": "45449.18",
+     "status": "待审核",
+     "y0": 627,
+     "y1": 680
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10193",
+     "amount": "64267.90",
+     "status": "已完成",
+     "y0": 1580,
+     "y1": 1633
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10316",
+     "amount": "8122.82",
+     "status": "已通过",
+     "y0": 2533,
+     "y1": 2586
+    }
+   ],
+   "image": "bench/corpus/img/page04.png",
+   "row_h_actual": 52.95,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page05",
+   "file": "html/page05.html",
+   "width": 2560,
+   "height": 3593,
+   "font_px": 28,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10064",
+     "amount": "60072.91",
+     "status": "已驳回",
+     "y0": 694,
+     "y1": 754
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10191",
+     "amount": "44656.08",
+     "status": "已通过",
+     "y0": 1781,
+     "y1": 1841
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10319",
+     "amount": "70165.88",
+     "status": "已通过",
+     "y0": 2869,
+     "y1": 2929
+    }
+   ],
+   "image": "bench/corpus/img/page05.png",
+   "row_h_actual": 60.42,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page06",
+   "file": "html/page06.html",
+   "width": 2560,
+   "height": 3593,
+   "font_px": 28,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10064",
+     "amount": "12159.42",
+     "status": "处理中",
+     "y0": 694,
+     "y1": 754
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10194",
+     "amount": "54413.95",
+     "status": "已通过",
+     "y0": 1781,
+     "y1": 1841
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10315",
+     "amount": "34146.70",
+     "status": "待审核",
+     "y0": 2869,
+     "y1": 2929
+    }
+   ],
+   "image": "bench/corpus/img/page06.png",
+   "row_h_actual": 60.42,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page07",
+   "file": "html/page07.html",
+   "width": 2560,
+   "height": 3593,
+   "font_px": 28,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10063",
+     "amount": "22325.92",
+     "status": "待审核",
+     "y0": 694,
+     "y1": 754
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10194",
+     "amount": "28229.12",
+     "status": "已驳回",
+     "y0": 1781,
+     "y1": 1841
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10320",
+     "amount": "16043.23",
+     "status": "已完成",
+     "y0": 2869,
+     "y1": 2929
+    }
+   ],
+   "image": "bench/corpus/img/page07.png",
+   "row_h_actual": 60.42,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page08",
+   "file": "html/page08.html",
+   "width": 2560,
+   "height": 3593,
+   "font_px": 28,
+   "n_rows": 55,
+   "row_h": 68,
+   "targets": [
+    {
+     "row_index": 9,
+     "order_no": "T-2026-10067",
+     "amount": "8317.91",
+     "status": "已完成",
+     "y0": 694,
+     "y1": 754
+    },
+    {
+     "row_index": 27,
+     "order_no": "T-2026-10192",
+     "amount": "2567.13",
+     "status": "已通过",
+     "y0": 1781,
+     "y1": 1841
+    },
+    {
+     "row_index": 45,
+     "order_no": "T-2026-10320",
+     "amount": "76505.97",
+     "status": "处理中",
+     "y0": 2869,
+     "y1": 2929
+    }
+   ],
+   "image": "bench/corpus/img/page08.png",
+   "row_h_actual": 60.42,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page09",
+   "file": "html/page09.html",
+   "width": 2560,
+   "height": 6562,
+   "font_px": 22,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10142",
+     "amount": "64993.56",
+     "status": "已完成",
+     "y0": 1199,
+     "y1": 1251
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10425",
+     "amount": "58972.58",
+     "status": "待审核",
+     "y0": 3296,
+     "y1": 3348
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10705",
+     "amount": "53635.45",
+     "status": "已完成",
+     "y0": 5393,
+     "y1": 5445
+    }
+   ],
+   "image": "bench/corpus/img/page09.png",
+   "row_h_actual": 52.43,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page10",
+   "file": "html/page10.html",
+   "width": 2560,
+   "height": 6562,
+   "font_px": 22,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10144",
+     "amount": "4116.46",
+     "status": "已驳回",
+     "y0": 1199,
+     "y1": 1251
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10424",
+     "amount": "17862.82",
+     "status": "待审核",
+     "y0": 3296,
+     "y1": 3348
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10702",
+     "amount": "68659.03",
+     "status": "已完成",
+     "y0": 5393,
+     "y1": 5445
+    }
+   ],
+   "image": "bench/corpus/img/page10.png",
+   "row_h_actual": 52.43,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page11",
+   "file": "html/page11.html",
+   "width": 2560,
+   "height": 6562,
+   "font_px": 22,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10143",
+     "amount": "4964.97",
+     "status": "已完成",
+     "y0": 1199,
+     "y1": 1251
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10425",
+     "amount": "97501.32",
+     "status": "待审核",
+     "y0": 3296,
+     "y1": 3348
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10702",
+     "amount": "23696.32",
+     "status": "已驳回",
+     "y0": 5393,
+     "y1": 5445
+    }
+   ],
+   "image": "bench/corpus/img/page11.png",
+   "row_h_actual": 52.43,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page12",
+   "file": "html/page12.html",
+   "width": 2560,
+   "height": 6562,
+   "font_px": 22,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10141",
+     "amount": "50528.71",
+     "status": "已完成",
+     "y0": 1199,
+     "y1": 1251
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10424",
+     "amount": "69345.37",
+     "status": "已完成",
+     "y0": 3296,
+     "y1": 3348
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10704",
+     "amount": "92078.94",
+     "status": "已通过",
+     "y0": 5393,
+     "y1": 5445
+    }
+   ],
+   "image": "bench/corpus/img/page12.png",
+   "row_h_actual": 52.43,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page13",
+   "file": "html/page13.html",
+   "width": 2560,
+   "height": 7449,
+   "font_px": 28,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10144",
+     "amount": "43805.84",
+     "status": "处理中",
+     "y0": 1346,
+     "y1": 1406
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10422",
+     "amount": "65485.96",
+     "status": "已完成",
+     "y0": 3740,
+     "y1": 3800
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10704",
+     "amount": "64679.38",
+     "status": "待审核",
+     "y0": 6132,
+     "y1": 6192
+    }
+   ],
+   "image": "bench/corpus/img/page13.png",
+   "row_h_actual": 59.83,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page14",
+   "file": "html/page14.html",
+   "width": 2560,
+   "height": 7449,
+   "font_px": 28,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10140",
+     "amount": "18037.12",
+     "status": "已完成",
+     "y0": 1346,
+     "y1": 1406
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10424",
+     "amount": "29300.93",
+     "status": "处理中",
+     "y0": 3740,
+     "y1": 3800
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10702",
+     "amount": "4702.83",
+     "status": "已完成",
+     "y0": 6132,
+     "y1": 6192
+    }
+   ],
+   "image": "bench/corpus/img/page14.png",
+   "row_h_actual": 59.83,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page15",
+   "file": "html/page15.html",
+   "width": 2560,
+   "height": 7449,
+   "font_px": 28,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10140",
+     "amount": "87371.77",
+     "status": "已驳回",
+     "y0": 1346,
+     "y1": 1406
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10420",
+     "amount": "97968.36",
+     "status": "待审核",
+     "y0": 3740,
+     "y1": 3800
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10704",
+     "amount": "56844.12",
+     "status": "处理中",
+     "y0": 6132,
+     "y1": 6192
+    }
+   ],
+   "image": "bench/corpus/img/page15.png",
+   "row_h_actual": 59.83,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page16",
+   "file": "html/page16.html",
+   "width": 2560,
+   "height": 7449,
+   "font_px": 28,
+   "n_rows": 120,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 20,
+     "order_no": "T-2026-10141",
+     "amount": "36520.89",
+     "status": "已驳回",
+     "y0": 1346,
+     "y1": 1406
+    },
+    {
+     "row_index": 60,
+     "order_no": "T-2026-10421",
+     "amount": "49930.56",
+     "status": "已通过",
+     "y0": 3740,
+     "y1": 3800
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10702",
+     "amount": "14715.21",
+     "status": "处理中",
+     "y0": 6132,
+     "y1": 6192
+    }
+   ],
+   "image": "bench/corpus/img/page16.png",
+   "row_h_actual": 59.83,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page17",
+   "file": "html/page17.html",
+   "width": 2560,
+   "height": 10722,
+   "font_px": 22,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10231",
+     "amount": "51760.54",
+     "status": "已通过",
+     "y0": 1875,
+     "y1": 1927
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10701",
+     "amount": "9240.68",
+     "status": "待审核",
+     "y0": 5376,
+     "y1": 5428
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11163",
+     "amount": "75106.04",
+     "status": "待审核",
+     "y0": 8825,
+     "y1": 8877
+    }
+   ],
+   "image": "bench/corpus/img/page17.png",
+   "row_h_actual": 52.26,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page18",
+   "file": "html/page18.html",
+   "width": 2560,
+   "height": 10722,
+   "font_px": 22,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10233",
+     "amount": "82282.80",
+     "status": "待审核",
+     "y0": 1875,
+     "y1": 1927
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10702",
+     "amount": "93760.76",
+     "status": "已通过",
+     "y0": 5376,
+     "y1": 5428
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11164",
+     "amount": "8095.83",
+     "status": "已完成",
+     "y0": 8825,
+     "y1": 8877
+    }
+   ],
+   "image": "bench/corpus/img/page18.png",
+   "row_h_actual": 52.26,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page19",
+   "file": "html/page19.html",
+   "width": 2560,
+   "height": 10722,
+   "font_px": 22,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10233",
+     "amount": "12869.25",
+     "status": "已通过",
+     "y0": 1875,
+     "y1": 1927
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10704",
+     "amount": "44894.32",
+     "status": "已驳回",
+     "y0": 5376,
+     "y1": 5428
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11163",
+     "amount": "80550.30",
+     "status": "已完成",
+     "y0": 8825,
+     "y1": 8877
+    }
+   ],
+   "image": "bench/corpus/img/page19.png",
+   "row_h_actual": 52.26,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page20",
+   "file": "html/page20.html",
+   "width": 2560,
+   "height": 10722,
+   "font_px": 22,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10232",
+     "amount": "2915.80",
+     "status": "处理中",
+     "y0": 1875,
+     "y1": 1927
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10703",
+     "amount": "42256.07",
+     "status": "处理中",
+     "y0": 5376,
+     "y1": 5428
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11165",
+     "amount": "74910.96",
+     "status": "待审核",
+     "y0": 8825,
+     "y1": 8877
+    }
+   ],
+   "image": "bench/corpus/img/page20.png",
+   "row_h_actual": 52.26,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page21",
+   "file": "html/page21.html",
+   "width": 2560,
+   "height": 12196,
+   "font_px": 28,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10236",
+     "amount": "43726.59",
+     "status": "待审核",
+     "y0": 2118,
+     "y1": 2178
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10700",
+     "amount": "17105.83",
+     "status": "已通过",
+     "y0": 6113,
+     "y1": 6173
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11167",
+     "amount": "72940.23",
+     "status": "已通过",
+     "y0": 10049,
+     "y1": 10109
+    }
+   ],
+   "image": "bench/corpus/img/page21.png",
+   "row_h_actual": 59.63,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page22",
+   "file": "html/page22.html",
+   "width": 2560,
+   "height": 12196,
+   "font_px": 28,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10231",
+     "amount": "81646.08",
+     "status": "处理中",
+     "y0": 2118,
+     "y1": 2178
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10704",
+     "amount": "47128.48",
+     "status": "已通过",
+     "y0": 6113,
+     "y1": 6173
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11166",
+     "amount": "58724.13",
+     "status": "处理中",
+     "y0": 10049,
+     "y1": 10109
+    }
+   ],
+   "image": "bench/corpus/img/page22.png",
+   "row_h_actual": 59.63,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page23",
+   "file": "html/page23.html",
+   "width": 2560,
+   "height": 12196,
+   "font_px": 28,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10232",
+     "amount": "30839.85",
+     "status": "已驳回",
+     "y0": 2118,
+     "y1": 2178
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10703",
+     "amount": "69660.51",
+     "status": "处理中",
+     "y0": 6113,
+     "y1": 6173
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11164",
+     "amount": "11625.60",
+     "status": "已完成",
+     "y0": 10049,
+     "y1": 10109
+    }
+   ],
+   "image": "bench/corpus/img/page23.png",
+   "row_h_actual": 59.63,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page24",
+   "file": "html/page24.html",
+   "width": 2560,
+   "height": 12196,
+   "font_px": 28,
+   "n_rows": 200,
+   "row_h": 70,
+   "targets": [
+    {
+     "row_index": 33,
+     "order_no": "T-2026-10234",
+     "amount": "91375.36",
+     "status": "已通过",
+     "y0": 2118,
+     "y1": 2178
+    },
+    {
+     "row_index": 100,
+     "order_no": "T-2026-10702",
+     "amount": "3101.47",
+     "status": "已完成",
+     "y0": 6113,
+     "y1": 6173
+    },
+    {
+     "row_index": 166,
+     "order_no": "T-2026-11167",
+     "amount": "60830.10",
+     "status": "待审核",
+     "y0": 10049,
+     "y1": 10109
+    }
+   ],
+   "image": "bench/corpus/img/page24.png",
+   "row_h_actual": 59.63,
+   "max_pixels": 3686400,
+   "cliff": true
+  },
+  {
+   "id": "page25",
+   "file": "html/page25.html",
+   "width": 1440,
+   "height": 2020,
+   "font_px": 22,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10039",
+     "amount": "83400.07",
+     "status": "处理中",
+     "y0": 407,
+     "y1": 458
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10122",
+     "amount": "24725.00",
+     "status": "待审核",
+     "y0": 1025,
+     "y1": 1076
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10196",
+     "amount": "51934.17",
+     "status": "已驳回",
+     "y0": 1591,
+     "y1": 1642
+    }
+   ],
+   "image": "bench/corpus/img/page25.png",
+   "row_h_actual": 51.47,
+   "max_pixels": 3686400,
+   "cliff": false
+  },
+  {
+   "id": "page26",
+   "file": "html/page26.html",
+   "width": 1440,
+   "height": 2020,
+   "font_px": 22,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10038",
+     "amount": "17119.36",
+     "status": "待审核",
+     "y0": 407,
+     "y1": 458
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10124",
+     "amount": "28691.71",
+     "status": "已通过",
+     "y0": 1025,
+     "y1": 1076
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10197",
+     "amount": "44802.40",
+     "status": "处理中",
+     "y0": 1591,
+     "y1": 1642
+    }
+   ],
+   "image": "bench/corpus/img/page26.png",
+   "row_h_actual": 51.47,
+   "max_pixels": 3686400,
+   "cliff": false
+  },
+  {
+   "id": "page27",
+   "file": "html/page27.html",
+   "width": 1440,
+   "height": 2020,
+   "font_px": 22,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10038",
+     "amount": "20353.48",
+     "status": "处理中",
+     "y0": 407,
+     "y1": 458
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10121",
+     "amount": "50263.15",
+     "status": "待审核",
+     "y0": 1025,
+     "y1": 1076
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10196",
+     "amount": "76317.93",
+     "status": "处理中",
+     "y0": 1591,
+     "y1": 1642
+    }
+   ],
+   "image": "bench/corpus/img/page27.png",
+   "row_h_actual": 51.47,
+   "max_pixels": 3686400,
+   "cliff": false
+  },
+  {
+   "id": "page28",
+   "file": "html/page28.html",
+   "width": 1440,
+   "height": 2020,
+   "font_px": 22,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10038",
+     "amount": "94583.98",
+     "status": "处理中",
+     "y0": 407,
+     "y1": 458
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10122",
+     "amount": "66126.24",
+     "status": "已驳回",
+     "y0": 1025,
+     "y1": 1076
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10199",
+     "amount": "23804.65",
+     "status": "已驳回",
+     "y0": 1591,
+     "y1": 1642
+    }
+   ],
+   "image": "bench/corpus/img/page28.png",
+   "row_h_actual": 51.47,
+   "max_pixels": 3686400,
+   "cliff": false
+  },
+  {
+   "id": "page29",
+   "file": "html/page29.html",
+   "width": 1440,
+   "height": 2183,
+   "font_px": 26,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10037",
+     "amount": "30168.15",
+     "status": "待审核",
+     "y0": 431,
+     "y1": 487
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10120",
+     "amount": "43466.60",
+     "status": "已完成",
+     "y0": 1106,
+     "y1": 1162
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10201",
+     "amount": "4928.47",
+     "status": "已驳回",
+     "y0": 1725,
+     "y1": 1781
+    }
+   ],
+   "image": "bench/corpus/img/page29.png",
+   "row_h_actual": 56.26,
+   "max_pixels": 3686400,
+   "cliff": false
+  },
+  {
+   "id": "page30",
+   "file": "html/page30.html",
+   "width": 1440,
+   "height": 2183,
+   "font_px": 26,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10035",
+     "amount": "33548.11",
+     "status": "待审核",
+     "y0": 431,
+     "y1": 487
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10123",
+     "amount": "55906.69",
+     "status": "处理中",
+     "y0": 1106,
+     "y1": 1162
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10197",
+     "amount": "1041.41",
+     "status": "待审核",
+     "y0": 1725,
+     "y1": 1781
+    }
+   ],
+   "image": "bench/corpus/img/page30.png",
+   "row_h_actual": 56.26,
+   "max_pixels": 3686400,
+   "cliff": false
+  },
+  {
+   "id": "page31",
+   "file": "html/page31.html",
+   "width": 1440,
+   "height": 2183,
+   "font_px": 26,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10036",
+     "amount": "62231.81",
+     "status": "待审核",
+     "y0": 431,
+     "y1": 487
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10121",
+     "amount": "70747.70",
+     "status": "已驳回",
+     "y0": 1106,
+     "y1": 1162
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10200",
+     "amount": "23784.20",
+     "status": "已驳回",
+     "y0": 1725,
+     "y1": 1781
+    }
+   ],
+   "image": "bench/corpus/img/page31.png",
+   "row_h_actual": 56.26,
+   "max_pixels": 3686400,
+   "cliff": false
+  },
+  {
+   "id": "page32",
+   "file": "html/page32.html",
+   "width": 1440,
+   "height": 2183,
+   "font_px": 26,
+   "n_rows": 34,
+   "row_h": 62,
+   "targets": [
+    {
+     "row_index": 5,
+     "order_no": "T-2026-10035",
+     "amount": "67659.03",
+     "status": "处理中",
+     "y0": 431,
+     "y1": 487
+    },
+    {
+     "row_index": 17,
+     "order_no": "T-2026-10121",
+     "amount": "5533.30",
+     "status": "已驳回",
+     "y0": 1106,
+     "y1": 1162
+    },
+    {
+     "row_index": 28,
+     "order_no": "T-2026-10197",
+     "amount": "27887.25",
+     "status": "处理中",
+     "y0": 1725,
+     "y1": 1781
+    }
+   ],
+   "image": "bench/corpus/img/page32.png",
+   "row_h_actual": 56.26,
+   "max_pixels": 3686400,
+   "cliff": false
+  }
+ ]
+}

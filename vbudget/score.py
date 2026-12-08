@@ -19,13 +19,20 @@ from dataclasses import dataclass
 from .regions import Block
 
 _ASCII = re.compile(
-    r"\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?"   # 127.0.0.1:9931 整串保留
+    r"\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?"      # 127.0.0.1:9931 整串
+    r"|[a-z]+(?:-[0-9a-z]+)+"                # t-2026-10417 整串（关键：不能拆）
     r"|[a-z]+[0-9]*"
     r"|[0-9]+(?:\.[0-9]+)?"
 )
 _CJK = re.compile(r"[\u4e00-\u9fff]")
 
 KIND_PRIOR = {"row": 0.0, "para": -0.04, "band": -0.12}
+
+# 紧凑度惩罚：目标本身是「用更少 token 看到同样的信息」，
+# 所以大块必须证明自己更相关才算赢。没有这一项时，横带只要包含目标行
+# 就能凭更多文字拿到更高的 BM25，把整条 4000px 的带子选走（实测踩过）。
+COST_WEIGHT = 0.10
+COST_REF_AREA = 1e4
 
 # 位置指代规则：查询里出现这些词，说明答案在画面的固定区域，
 # 而不是某个文字内容。纯 BM25 对这类查询是瞎的 —— 这是真实截图评测暴露的盲区。
@@ -122,20 +129,33 @@ def score_blocks(query: str, blocks: Sequence[Block],
     q = tokenize(query)
     ids = ascii_tokens(query)
 
+    # 精确匹配按「稀有度」加权：T-2026-10417 只出现在一行，权重高；
+    # 2026 出现在每一行（含提交时间），权重趋近 0。
+    # 早先按固定 +2.5 计，导致公共片段把奖励平摊给所有行，排序退化成
+    # 「哪个块含『金额』两个字」——表头因此胜出。这是实测出来的坑。
+    n_blocks = len(blocks)
+    lowered = [b.text.lower() for b in blocks]
+    idf: dict[str, float] = {}
+    for t in set(ids):
+        df = sum(1 for text in lowered if t in text)
+        idf[t] = math.log(1 + n_blocks / max(1, df))
+
     raw: list[Scored] = []
     for i, b in enumerate(blocks):
         s_bm = bm.score(i, q)
-        s_ex = 0.0
-        low = b.text.lower()
-        for t in ids:
-            if t in low:
-                s_ex += 2.5
+        low = lowered[i]
+        s_ex = sum(idf[t] for t in ids if t in low)
         raw.append(Scored(block=b, score=0.0, bm25=s_bm, exact=s_ex))
 
     bm_max = max((r.bm25 for r in raw), default=0.0) or 1.0
     ex_max = max((r.exact for r in raw), default=0.0) or 1.0
     for r in raw:
-        r.raw = 0.55 * (r.bm25 / bm_max) + 0.45 * (r.exact / ex_max)
+        # 权重刻意偏向精确标识符：表格查询里 BM25 会被表头吃掉
+        # （"工单号/金额"这些列名与问题用词完全重合，表头能拿 6 倍于目标行的 BM25 分），
+        # 而真正决定定位的是「哪一行印着这个编号」。0.55/0.45 时表头会赢，
+        # 这是实测出来的，不是拍脑袋。
+        r.raw = 0.35 * (r.bm25 / bm_max) + 0.65 * (r.exact / ex_max)
+        r.raw -= COST_WEIGHT * math.log10(max(1.0, r.block.area) / COST_REF_AREA)
         r.raw += region_bonus(query, r.block, width, height)   # 位置指代加权
         r.score = r.raw + KIND_PRIOR.get(r.block.kind, -0.1)
     top = max(r.score for r in raw)

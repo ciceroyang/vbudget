@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>page01</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; width: 2560px; font-family: "Microsoft YaHei", sans-serif;
+         font-size: 22px; color: #1b1b21; background: #fbfbfd; }
+  .head { height: 150px; padding: 28px 40px; background: #e9ebf2;
+           display: flex; align-items: center; justify-content: space-between; }
+  .head h1 { margin: 0; font-size: 38px; }
+  .head .meta { color: #666; font-size: 20px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 11px 24px; text-align: left;
+            border-bottom: 1px solid #e3e4ea; white-space: nowrap; }
+  th { background: #f1f2f7; color: #444; }
+  tr:nth-child(even) { background: #f6f7fb; }
+  .no { font-weight: 600; }
+  .amt { color: #b03030; font-weight: 600; }
+  .ts { color: #777; }
+  .foot { height: 120px; padding: 28px 40px; color: #777; }
+</style></head>
+<body>
+  <div class="head">
+    <h1>工单明细汇总 · 2026-12</h1>
+    <div class="meta">共 55 条 · 单位：元 · 导出时间 2026-12-09</div>
+  </div>
+  <table>
+    <thead><tr><th>工单号</th><th>项目</th><th>金额</th><th>状态</th><th>提交时间</th></tr></thead>
+    <tbody>
+      <tr><td class='no'>T-2026-10004</td><td>缓存优化</td><td class='amt'>39870.46</td><td>已驳回</td><td class='ts'>2026-12-01 00:00</td></tr>
+      <tr><td class='no'>T-2026-10008</td><td>灰度发布</td><td class='amt'>86788.35</td><td>待审核</td><td class='ts'>2026-12-02 07:13</td></tr>
+      <tr><td class='no'>T-2026-10014</td><td>性能压测</td><td class='amt'>50454.95</td><td>处理中</td><td class='ts'>2026-12-03 14:26</td></tr>
+      <tr><td class='no'>T-2026-10023</td><td>灰度发布</td><td class='amt'>41706.81</td><td>处理中</td><td class='ts'>2026-12-04 21:39</td></tr>
+      <tr><td class='no'>T-2026-10029</td><td>灰度发布</td><td class='amt'>8251.17</td><td>已通过</td><td class='ts'>2026-12-05 04:52</td></tr>
+      <tr><td class='no'>T-2026-10036</td><td>灰度发布</td><td class='amt'>73355.87</td><td>已通过</td><td class='ts'>2026-12-06 11:05</td></tr>
+      <tr><td class='no'>T-2026-10044</td><td>灰度发布</td><td class='amt'>16287.91</td><td>待审核</td><td class='ts'>2026-12-07 18:18</td></tr>
+      <tr><td class='no'>T-2026-10051</td><td>缓存优化</td><td class='amt'>10830.64</td><td>处理中</td><td class='ts'>2026-12-08 01:31</td></tr>
+      <tr><td class='no'>T-2026-10061</td><td>回滚演练</td><td class='amt'>18660.87</td><td>处理中</td><td class='ts'>2026-12-09 08:44</td></tr>
+      <tr><td class='no'>T-2026-10067</td><td>日志治理</td><td class='amt'>2437.55</td><td>已驳回</td><td class='ts'>2026-12-10 15:57</td></tr>
+      <tr><td class='no'>T-2026-10074</td><td>数据标注</td><td class='amt'>96947.45</td><td>待审核</td><td class='ts'>2026-12-11 22:10</td></tr>
+      <tr><td class='no'>T-2026-10080</td><td>日志治理</td><td class='amt'>76131.99</td><td>待审核</td><td class='ts'>2026-12-12 05:23</td></tr>
+      <tr><td class='no'>T-2026-10087</td><td>性能压测</td><td class='amt'>15447.71</td><td>已通过</td><td class='ts'>2026-12-13 12:36</td></tr>
+      <tr><td class='no'>T-2026-10092</td><td>灰度发布</td><td class='amt'>47247.07</td><td>已驳回</td><td class='ts'>2026-12-14 19:49</td></tr>
+      <tr><td class='no'>T-2026-10098</td><td>权限改造</td><td class='amt'>25363.95</td><td>已完成</td><td class='ts'>2026-12-15 02:02</td></tr>
+      <tr><td class='no'>T-2026-10109</td><td>灰度发布</td><td class='amt'>72645.16</td><td>已驳回</td><td class='ts'>2026-12-16 09:15</td></tr>
+      <tr><td class='no'>T-2026-10117</td><td>权限改造</td><td class='amt'>45689.40</td><td>已通过</td><td class='ts'>2026-12-17 16:28</td></tr>
+      <tr><td class='no'>T-2026-10121</td><td>接口联调</td><td class='amt'>75455.74</td><td>已驳回</td><td class='ts'>2026-12-18 23:41</td></tr>
+      <tr><td class='no'>T-2026-10128</td><td>数据标注</td><td class='amt'>6735.96</td><td>已驳回</td><td class='ts'>2026-12-19 06:54</td></tr>
+      <tr><td class='no'>T-2026-10133</td><td>埋点补全</td><td class='amt'>97702.34</td><td>处理中</td><td class='ts'>2026-12-20 13:07</td></tr>
+      <tr><td class='no'>T-2026-10145</td><td>数据标注</td><td class='amt'>95649.25</td><td>已驳回</td><td class='ts'>2026-12-21 20:20</td></tr>
+      <tr><td class='no'>T-2026-10149</td><td>接口联调</td><td class='amt'>93856.62</td><td>待审核</td><td class='ts'>2026-12-22 03:33</td></tr>
+      <tr><td class='no'>T-2026-10158</td><td>回滚演练</td><td class='amt'>68945.87</td><td>已通过</td><td class='ts'>2026-12-23 10:46</td></tr>
+      <tr><td class='no'>T-2026-10164</td><td>埋点补全</td><td class='amt'>95997.75</td><td>处理中</td><td class='ts'>2026-12-24 17:59</td></tr>
+      <tr><td class='no'>T-2026-10169</td><td>性能压测</td><td class='amt'>33053.19</td><td>待审核</td><td class='ts'>2026-12-25 00:12</td></tr>
+      <tr><td class='no'>T-2026-10176</td><td>数据标注</td><td class='amt'>70482.39</td><td>已驳回</td><td class='ts'>2026-12-26 07:25</td></tr>
+      <tr><td class='no'>T-2026-10184</td><td>数据标注</td><td class='amt'>21261.53</td><td>待审核</td><td class='ts'>2026-12-27 14:38</td></tr>
+      <tr><td class='no'>T-2026-10194</td><td>权限改造</td><td class='amt'>32938.84</td><td>处理中</td><td class='ts'>2026-12-28 21:51</td></tr>
+      <tr><td class='no'>T-2026-10199</td><td>接口联调</td><td class='amt'>71159.10</td><td>已完成</td><td class='ts'>2026-12-01 04:04</td></tr>
+      <tr><td class='no'>T-2026-10208</td><td>性能压测</td><td class='amt'>29582.68</td><td>已驳回</td><td class='ts'>2026-12-02 11:17</td></tr>
+      <tr><td class='no'>T-2026-10214</td><td>页面重构</td><td class='amt'>38797.06</td><td>处理中</td><td class='ts'>2026-12-03 18:30</td></tr>
+      <tr><td class='no'>T-2026-10221</td><td>缓存优化</td><td class='amt'>63864.28</td><td>已完成</td><td class='ts'>2026-12-04 01:43</td></tr>
+      <tr><td class='no'>T-2026-10227</td><td>灰度发布</td><td class='amt'>82257.56</td><td>待审核</td><td class='ts'>2026-12-05 08:56</td></tr>
+      <tr><td class='no'>T-2026-10234</td><td>性能压测</td><td class='amt'>30123.61</td><td>已驳回</td><td class='ts'>2026-12-06 15:09</td></tr>
+      <tr><td class='no'>T-2026-10239</td><td>日志治理</td><td class='amt'>78502.03</td><td>已完成</td><td class='ts'>2026-12-07 22:22</td></tr>
+      <tr><td class='no'>T-2026-10249</td><td>灰度发布</td><td class='amt'>55501.06</td><td>已驳回</td><td class='ts'>2026-12-08 05:35</td></tr>
+      <tr><td class='no'>T-2026-10256</td><td>页面重构</td><td class='amt'>72957.29</td><td>已完成</td><td class='ts'>2026-12-09 12:48</td></tr>
+      <tr><td class='no'>T-2026-10261</td><td>日志治理</td><td class='amt'>22665.96</td><td>已通过</td><td class='ts'>2026-12-10 19:01</td></tr>
+      <tr><td class='no'>T-2026-10268</td><td>缓存优化</td><td class='amt'>46698.57</td><td>已完成</td><td class='ts'>2026-12-11 02:14</td></tr>
+      <tr><td class='no'>T-2026-10273</td><td>灰度发布</td><td class='amt'>13929.66</td><td>待审核</td><td class='ts'>2026-12-12 09:27</td></tr>
+      <tr><td class='no'>T-2026-10281</td><td>回滚演练</td><td class='amt'>92367.70</td><td>已通过</td><td class='ts'>2026-12-13 16:40</td></tr>
+      <tr><td class='no'>T-2026-10290</td><td>埋点补全</td><td class='amt'>58500.64</td><td>已通过</td><td class='ts'>2026-12-14 23:53</td></tr>
+      <tr><td class='no'>T-2026-10298</td><td>灰度发布</td><td class='amt'>62349.57</td><td>待审核</td><td class='ts'>2026-12-15 06:06</td></tr>
+      <tr><td class='no'>T-2026-10303</td><td>权限改造</td><td class='amt'>24223.01</td><td>处理中</td><td class='ts'>2026-12-16 13:19</td></tr>
+      <tr><td class='no'>T-2026-10310</td><td>日志治理</td><td class='amt'>27788.06</td><td>已驳回</td><td class='ts'>2026-12-17 20:32</td></tr>
+      <tr><td class='no'>T-2026-10315</td><td>灰度发布</td><td class='amt'>87543.89</td><td>待审核</td><td class='ts'>2026-12-18 03:45</td></tr>
+      <tr><td class='no'>T-2026-10322</td><td>接口联调</td><td class='amt'>61928.90</td><td>已驳回</td><td class='ts'>2026-12-19 10:58</td></tr>
+      <tr><td class='no'>T-2026-10333</td><td>性能压测</td><td class='amt'>13035.99</td><td>待审核</td><td class='ts'>2026-12-20 17:11</td></tr>
+      <tr><td class='no'>T-2026-10339</td><td>灰度发布</td><td class='amt'>29204.83</td><td>待审核</td><td class='ts'>2026-12-21 00:24</td></tr>
+      <tr><td class='no'>T-2026-10346</td><td>接口联调</td><td class='amt'>56213.07</td><td>已完成</td><td class='ts'>2026-12-22 07:37</td></tr>
+      <tr><td class='no'>T-2026-10350</td><td>性能压测</td><td class='amt'>70708.33</td><td>已驳回</td><td class='ts'>2026-12-23 14:50</td></tr>
+      <tr><td class='no'>T-2026-10359</td><td>日志治理</td><td class='amt'>71368.74</td><td>处理中</td><td class='ts'>2026-12-24 21:03</td></tr>
+      <tr><td class='no'>T-2026-10367</td><td>数据标注</td><td class='amt'>69011.96</td><td>已驳回</td><td class='ts'>2026-12-25 04:16</td></tr>
+      <tr><td class='no'>T-2026-10371</td><td>数据标注</td><td class='amt'>82208.93</td><td>已驳回</td><td class='ts'>2026-12-26 11:29</td></tr>
+      <tr><td class='no'>T-2026-10380</td><td>日志治理</td><td class='amt'>15496.42</td><td>已通过</td><td class='ts'>2026-12-27 18:42</td></tr>
+    </tbody>
+  </table>
+  <div class="foot">本报表由内部系统自动生成，仅供对账使用。</div>
+</body></html>
