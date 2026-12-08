@@ -10,6 +10,7 @@ from pathlib import Path
 import click
 from PIL import Image
 
+from . import __version__
 from .client import ChatClient, EndpointConfig
 from .pipeline import Diagnostics, VBudget
 from .policy import PolicyParams
@@ -17,6 +18,7 @@ from .render import contact_sheet, save_plan, visualize
 
 
 @click.group()
+@click.version_option(version=__version__, prog_name="vbudget")
 def cli() -> None:
     """查询相关的视觉 token 预算。"""
 

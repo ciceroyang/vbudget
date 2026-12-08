@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "vbudget"
-version = "0.2.0"
+version = "0.3.0"
 description = "查询相关的视觉 token 预算：按图大小自适应地决定发什么图给多模态模型"
 readme = "README.md"
 requires-python = ">=3.11"

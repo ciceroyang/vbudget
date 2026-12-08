@@ -22,6 +22,7 @@ from typing import Any
 
 from PIL import Image
 
+from . import __version__
 from .client import ChatClient, EndpointConfig
 from .pipeline import Diagnostics, VBudget
 from .policy import PolicyParams
@@ -44,7 +45,7 @@ def _load_image(value: str) -> Image.Image:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "vbudget/0.1.0"
+    server_version = "vbudget/" + __version__
     vb: VBudget
     cfg: EndpointConfig
 
@@ -74,6 +75,7 @@ class Handler(BaseHTTPRequestHandler):
             return
         self._send(200, {
             "ok": True,
+            "version": __version__,
             "base": self.cfg.base,
             "model": self.cfg.model,
             "px_per_token": self.vb.spec.px_per_token,

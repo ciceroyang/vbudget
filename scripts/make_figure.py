@@ -3,7 +3,7 @@
 
 用法：
     python scripts/make_figure.py --image fixtures/invoice_4000x3000.png \
-        --query "图中 A23 这一行的订单号是多少？" --out sample/compare.png
+        --query "图中 A23 这一行的订单号是多少？" --out docs/media/compare.png
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ def main() -> None:
     ap.add_argument("--image", required=True)
     ap.add_argument("--query", default="图中 A23 这一行的订单号是多少？")
     ap.add_argument("--budget", type=int, default=1600)
-    ap.add_argument("--out", default="sample/compare.png")
+    ap.add_argument("--out", default="docs/media/compare.png")
     args = ap.parse_args()
 
     img = Image.open(args.image).convert("RGB")

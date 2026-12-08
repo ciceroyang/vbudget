@@ -26,3 +26,17 @@ eval/raw/
 # 测试临时产物与 OCR 缓存
 pytest-of-*/
 .cache/
+
+# 生成物：bench/out 是跑批的渲染结果（多 MB 的裁剪与可视化），可由 bench/run_bench.py 重跑得到
+bench/out/
+
+# 服务 / CLI 运行时产物
+vbudget-ask-*/
+vbudget-out/
+
+# README 动图的逐帧中间产物（hero.gif / hero.png 本身入库）
+docs/media/frames/
+
+# pip 在仓库根目录落下的临时目录，与 build_release.py 的验证目录
+pip-*/
+vbudget-verify-*/
