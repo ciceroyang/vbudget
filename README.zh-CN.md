@@ -160,6 +160,7 @@ curl -s -X POST http://127.0.0.1:8752/ask \
 | `scripts/verify_estimator.py` | 用 15 个实测点校验 token 公式（应 0 误差） |
 | `scripts/verify_tokens.py` | 扫尺寸反推公式（换模型时用） |
 | `scripts/probe_router.py` | 只看路由：OCR→分块→打分，画 top-3 框 |
+| `scripts/probe_endpoint.py` | 换引擎前的端点体检：文本 / 图像 / usage 是否可信 |
 | `scripts/probe_ocr.py` | OCR 冒烟 |
 | `scripts/measure_demo.py` | 单题 B0/B1/B3 对照 + 可视化 |
 | `scripts/bench.py` | 多题跑批，输出 `results/bench.md` / `bench.csv` |
@@ -184,7 +185,6 @@ docs/media/     README 用的动图与对照图（由 scripts/ 生成，中英�
 bench/          受控基准语料与跑批脚本
 eval/           真实截图评测（raw/ 不入库，含个人信息）
 results/        标定与评测结论
-PLAN.md         原始方案存档 + 方案与实现的逐项对照
 CHANGELOG.md    版本变更
 ```
 

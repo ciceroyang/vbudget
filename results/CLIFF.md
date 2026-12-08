@@ -33,7 +33,7 @@
 
 | 题 | 图 | gold | B1 | B3 | 原因 |
 |---|---|---|---|---|---|
-| `resume-phone` | 1.9 MP | 1xxxxxxxxxx | ✓ | ✗ `2xxxxxxxxxx` | "手机号"不是文本里出现的词，路由器猜错了区域 |
+| `resume-phone` | 1.9 MP | 1xxxxxxxxxx | ✓ | ✗ `2xxxxxxxxxx` | "手机号"不是文本里出现的词，路由器猜错了区域（两个号码已打码） |
 | `ms-org` | 3.5 MP | Unsloth | ✓ | ✗ `Unlorth` | 裁剪把小 logo 放大后仍糊，反而丢了上下文 |
 
 B1 在这 8 题上 **7/8**，比 B3 的 6/8 更好。原因很朴素：
