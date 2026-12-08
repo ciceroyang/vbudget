@@ -105,6 +105,27 @@ vbudget --version        # vbudget, version 0.3.0
 > 本机 pip 镜像在拉 pillow 索引页时会挂住，所以用 `--system-site-packages` 复用基础解释器的 Pillow，
 > OCR 依赖用 `--no-deps` 单独装。见 `results/CALIBRATION.md`。
 
+### 一条命令看到差别
+
+```powershell
+vbudget demo 截图.png -q "A23 这一行的订单号是多少？"
+```
+
+不调用模型、不联网：它跑一遍规划，把「同样 token 预算下把整图缩小」和「vbudget 实际发出去的两张图」
+并排画成一张 `vbudget-demo.png`，同时打印：
+
+```
+whole image : 3521 vision tokens
+this plan   : 648tok = thumb512 + 3628x112@1610
+saving      : 5.4x fewer tokens
+```
+
+### 适配哪些引擎
+
+token 公式默认按 **Qwen3.8-Flash-Next（Qwenox）** 标定（32px/token、单图上限 1920²）。
+换引擎时用 `vbudget.tokens.GENERIC` 顶上，或跑 `scripts/verify_tokens.py` 按实测点重新标定——
+`scripts/verify_estimator.py` 会校验标定结果（15 个实测点应 0 误差）。
+
 ## 用法
 
 ### Python

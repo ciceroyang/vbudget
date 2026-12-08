@@ -105,6 +105,27 @@ vbudget --version        # vbudget, version 0.3.0
 > The local pip mirror hangs on Pillow's index page, hence `--system-site-packages` to reuse the base
 > interpreter's Pillow and `--no-deps` for the OCR stack. See `results/CALIBRATION.md`.
 
+### See the difference in one command
+
+```powershell
+vbudget demo screenshot.png -q "What is the order number on row A23?"
+```
+
+No model, no network: it plans once, then draws "the whole image squeezed into the same token budget"
+next to "what vbudget actually sends" as `vbudget-demo.png`, and prints:
+
+```
+whole image : 3521 vision tokens
+this plan   : 648tok = thumb512 + 3628x112@1610
+saving      : 5.4x fewer tokens
+```
+
+### Which engines it fits
+
+The token formula is calibrated for **Qwen3.8-Flash-Next (Qwenox)**: 32 px per token, 1920² per image.
+For another engine, start from `vbudget.tokens.GENERIC` or re-calibrate with `scripts/verify_tokens.py`;
+`scripts/verify_estimator.py` checks the result against 15 measured points (0 error expected).
+
 ## Usage
 
 ### Python

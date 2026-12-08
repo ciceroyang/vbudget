@@ -56,6 +56,36 @@ def plan(image: str, query: str, budget: int, out: str) -> None:
 @click.argument("image", type=click.Path(exists=True, dir_okay=False))
 @click.option("-q", "--query", required=True, help="用户问题")
 @click.option("-b", "--budget", default=1200, show_default=True, help="视觉 token 预算")
+@click.option("-o", "--out", default="vbudget-demo.png", show_default=True,
+              help="对照图输出路径")
+def demo(image: str, query: str, budget: int, out: str) -> None:
+    """一条命令看到差别：同样预算，缩小整图 vs 只发目标区域（不调用模型）。"""
+    from .demo import demo_figure
+    from .tokens import image_tokens
+
+    img = Image.open(image)
+    vb = VBudget()
+    diag = Diagnostics()
+    p = vb.plan(query, img, PolicyParams(budget=budget), diag)
+    whole = image_tokens(*img.size, vb.spec)
+
+    click.echo(f"image {img.width}x{img.height}   ocr {diag.n_lines} lines   "
+               f"{diag.n_blocks} candidates")
+    for score, text in diag.top:
+        click.echo(f"  {score:.3f}  {text!r}")
+    click.echo(f"whole image : {whole} vision tokens")
+    click.echo(f"this plan   : {p.describe()}")
+    if whole > 0:
+        click.echo(f"saving      : {whole / max(1, p.est_tokens):.1f}x fewer tokens")
+
+    path = demo_figure(img, p, out)
+    click.echo(f"\nfigure -> {path}")
+
+
+@cli.command()
+@click.argument("image", type=click.Path(exists=True, dir_okay=False))
+@click.option("-q", "--query", required=True, help="用户问题")
+@click.option("-b", "--budget", default=1200, show_default=True, help="视觉 token 预算")
 @click.option("--base", default="http://127.0.0.1:8731/v1", show_default=True)
 @click.option("--model", default="qwen3.8-flash-next", show_default=True)
 @click.option("--max-tokens", default=128, show_default=True)

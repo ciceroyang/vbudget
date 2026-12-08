@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from PIL import Image
 
+from vbudget.demo import demo_figure
 from vbudget.policy import PolicyParams, plan_crops, plan_downscale
 from vbudget.regions import Block
 from vbudget.render import contact_sheet, render_plan, visualize
@@ -59,3 +60,14 @@ def test_visualize_and_sheet(tmp_path) -> None:
     assert p1.exists() and p2.exists()
     with Image.open(p2) as im:
         assert im.width > 0 and im.height > 0
+
+
+def test_demo_figure_is_a_side_by_side(tmp_path) -> None:
+    """demo 图存在的意义是「一眼看到差别」，所以两边都要有内容，且宽度是两列。"""
+    img = Image.new("RGB", MID, "white")
+    plan = plan_crops([scored("目标", 100, 600, 900, 700)], *MID)
+    out = demo_figure(img, plan, tmp_path / "demo.png", column=200)
+    assert out.exists()
+    with Image.open(out) as im:
+        assert im.width > im.height, "对照图应该是横的"
+        assert im.width >= 400, "两列 + 间距"
