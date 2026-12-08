@@ -11,18 +11,18 @@
 
 | 配置 | 正确 | 视觉 token(中位) | total p50 |
 |---|---|---|---|
-| B0 整图 | 5/8 | 2617 | 5.29s |
-| B1 均匀降采样 | 7/8 | 1269 | 2.23s |
-| **自适应（本方案）** | **7/8** | **1200** | **2.01s** |
+| B0 整图 | 5/8 | 2617 | 5.85s |
+| B1 均匀降采样 | 6/8 | 1202 | 2.00s |
+| **自适应（本方案）** | **7/8** | **1200** | 2.03s |
 
 ```
 像素 <= 5.5 MP -> 整图降采样（省 OCR，保上下文）
-像素  > 5.5 MP -> OCR 定位 + 缩略图 + 目标裁剪（避分辨率悬崖）
+像素  > 5.5 MP -> OCR 定位 + 横带锚点 + 目标裁剪（避分辨率悬崖）
 ```
 
-- 相对整图：多对 2 题，省 2.2× token，快 2.6×
-- 相对均匀降采样：同精度、更省、更快，且是唯一读对 18 MP 长图 ISBN 的
-- 小图（≤5.5 MP）完全不跑 OCR，省 3–5 秒
+- 同等预算下比均匀降采样多对一题；相对整图省 2.2× token、快 2.9×
+- 唯一同时答对「18 MP 长图 ISBN」和「简历手机号」的配置
+- 小图（≤5.5 MP）完全不跑 OCR，规划耗时 0.58s
 
 详见 [ADAPTIVE.md](results/ADAPTIVE.md) 与 [CLIFF.md](results/CLIFF.md)。
 
@@ -148,20 +148,33 @@ curl -s -X POST http://127.0.0.1:8752/ask \
 ```
 vbudget/
   tokens.py     token 估算（smart_resize 复刻）
-  ocr.py        RapidOCR 封装 + 缓存
+  ocr.py        RapidOCR 封装（分块 + 缓存）
   regions.py    行/段/带 三类候选
-  score.py      BM25 + 精确串 + 类型先验
-  policy.py     预算分配
+  score.py      BM25 + 精确串 + 位置先验
+  policy.py     尺寸决策 / 横带锚点 / 预算分配
   render.py     渲染与可视化
   client.py     OpenAI 兼容客户端（流式计时 + usage）
-  pipeline.py   门面
+  pipeline.py   门面（VBudget）
   cli.py        命令行
   service.py    本地 HTTP 服务
+tests/          50 项 pytest（估算/分块/打分/策略/渲染）
 fixtures/       合成测试图
 sample/         对照图等可展示产物
-scripts/        探测与基准
-results/        标定文档与跑批结果
+scripts/        探测与基准脚本
+eval/           真实截图评测（raw/ 不入库，含个人信息）
+results/        标定与评测结论
 ```
+
+## 开发
+
+```powershell
+python -m venv --system-site-packages .venv
+.venv\Scripts\python.exe -m pip install -e ".[dev,ocr]"
+.venv\Scripts\python.exe -m pytest          # 50 passed
+```
+
+> 本机 pip 镜像拉 pillow 索引页会挂住，所以用 `--system-site-packages` 复用基础解释器的
+> Pillow，OCR 依赖用 `--no-deps` 单独装。见 `results/CALIBRATION.md`。
 
 ## 已知限制
 

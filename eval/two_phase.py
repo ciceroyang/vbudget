@@ -43,14 +43,15 @@ def do_plan(items: list[dict]) -> None:
     vb = VBudget()
     for it in items:
         img = Image.open(it["image"]).convert("RGB")
-        plan = vb.plan(it["query"], img, PolicyParams(budget=1600))
+        plan = vb.plan(it["query"], img, PolicyParams())
         d = WORK / it["id"]
         d.mkdir(parents=True, exist_ok=True)
 
         p_full = d / "b0_full.png"
         img.save(p_full)
 
-        w1, h1 = downscale_to_tokens(*img.size, plan.est_tokens)
+        # B1 固定按预算均匀降采样，作为「一视同仁」的对照
+        w1, h1 = downscale_to_tokens(*img.size, PolicyParams().budget)
         p_down = d / "b1_down.png"
         img.resize((w1, h1), Image.LANCZOS).save(p_down)
 
