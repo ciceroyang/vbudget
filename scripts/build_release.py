@@ -42,10 +42,35 @@ def record_line(path: str, data: bytes) -> str:
     return f"{path},sha256={digest},{len(data)}"
 
 
+REPO_URL = "https://github.com/ciceroyang/vbudget"
+RAW_URL = "https://raw.githubusercontent.com/ciceroyang/vbudget/main"
+
+
+def pypi_description() -> str:
+    """PyPI 上显示的长描述。
+
+    README 里的图片和相对链接在 PyPI 上都是死链（它不解析仓库内的相对路径），
+    所以这里把 `docs/media/x` 换成 raw 链接、把 `docs/xx.md` 换成 blob 链接。
+    """
+    pypi_readme = ROOT / "PYPI.md"
+    if pypi_readme.exists():
+        return pypi_readme.read_text(encoding="utf-8")
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    for name in ("hero.gif", "compare.png"):
+        text = text.replace(f"docs/media/{name}", f"{RAW_URL}/docs/media/{name}")
+    # 其余相对路径（文档、脚本）改成指向仓库
+    text = text.replace("](docs/", f"]({REPO_URL}/blob/main/docs/")
+    text = text.replace("](bench/", f"]({REPO_URL}/blob/main/bench/")
+    text = text.replace("](results/", f"]({REPO_URL}/blob/main/results/")
+    text = text.replace("](scripts/", f"]({REPO_URL}/blob/main/scripts/")
+    text = text.replace("](CHANGELOG.md)", f"]({REPO_URL}/blob/main/CHANGELOG.md)")
+    return text
+
+
 def metadata(project: dict) -> str:
     name = project["name"]
     version = project["version"]
-    requires = project.get("optional-dependencies", {}).get("ocr", [])
+    extras = project.get("optional-dependencies", {})
     lines = [
         "Metadata-Version: 2.1",
         f"Name: {name}",
@@ -53,13 +78,21 @@ def metadata(project: dict) -> str:
         f"Summary: {project.get('description', '')}",
         "License: MIT",
         f"Requires-Python: {project.get('requires-python', '>=3.11')}",
+        f"Home-page: {REPO_URL}",
     ]
+    if project.get("keywords"):
+        lines.append("Keywords: " + ",".join(project["keywords"]))
+    for label, url in (project.get("urls") or {}).items():
+        lines.append(f"Project-URL: {label}, {url}")
+    for classifier in project.get("classifiers", []):
+        lines.append(f"Classifier: {classifier}")
     for dep in project.get("dependencies", []):
         lines.append(f"Requires-Dist: {dep}")
-    for dep in requires:
-        lines.append(f"Requires-Dist: {dep}; extra == \"ocr\"")
-    lines.append("Provides-Extra: ocr")
-    return "\n".join(lines) + "\n"
+    for extra, deps in extras.items():
+        for dep in deps:
+            lines.append(f'Requires-Dist: {dep}; extra == "{extra}"')
+        lines.append(f"Provides-Extra: {extra}")
+    return "\n".join(lines) + "\n\n" + pypi_description()
 
 
 def build_wheel(out: Path) -> Path:
@@ -100,7 +133,7 @@ def build_sdist(out: Path) -> Path:
     project = read_pyproject()["project"]
     base = f"{project['name']}-{project['version']}"
     target = out / f"{base}.tar.gz"
-    include = ["pyproject.toml", "README.md", "CHANGELOG.md"]
+    include = ["pyproject.toml", "README.md", "PYPI.md", "CHANGELOG.md", "LICENSE"]
     with tarfile.open(target, "w:gz") as tf:
         for name in include:
             p = ROOT / name

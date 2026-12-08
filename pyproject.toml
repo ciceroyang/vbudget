@@ -6,9 +6,24 @@ build-backend = "setuptools.build_meta"
 name = "vbudget"
 version = "0.3.0"
 description = "查询相关的视觉 token 预算：按图大小自适应地决定发什么图给多模态模型"
-readme = "README.md"
+readme = { file = "PYPI.md", content-type = "text/markdown" }
 requires-python = ">=3.11"
 license = {text = "MIT"}
+keywords = ["llm", "vlm", "multimodal", "vision", "ocr", "token-efficiency",
+            "screenshot", "context-window"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
 dependencies = [
     "pillow>=10",
     "requests>=2.31",
@@ -31,6 +46,12 @@ dev = [
 
 [project.scripts]
 vbudget = "vbudget.cli:cli"
+
+[project.urls]
+Homepage = "https://github.com/ciceroyang/vbudget"
+Source = "https://github.com/ciceroyang/vbudget"
+Issues = "https://github.com/ciceroyang/vbudget/issues"
+Changelog = "https://github.com/ciceroyang/vbudget/blob/main/CHANGELOG.md"
 
 [tool.setuptools]
 packages = ["vbudget"]
