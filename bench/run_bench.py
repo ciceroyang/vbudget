@@ -21,10 +21,10 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from vbudget.pipeline import VBudget  # noqa: E402
-from vbudget.policy import PolicyParams, plan_downscale  # noqa: E402
-from vbudget.render import render_plan  # noqa: E402
-from vbudget.tokens import QWENOX, image_tokens  # noqa: E402
+from vbudget.pipeline import VBudget
+from vbudget.policy import PolicyParams, plan_downscale
+from vbudget.render import render_plan
+from vbudget.tokens import QWENOX, image_tokens
 
 CORPUS = Path("bench/corpus")
 WORK = Path("bench/out")
@@ -129,7 +129,7 @@ def do_run(items: list[Item], base: str, max_tokens: int,
                 try:
                     r = client.ask_images(v["paths"], it.query + TERSE,
                                           max_tokens=max_tokens, temperature=0.0)
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:
                     print(f"  {it.id} {name} FAILED: {exc}")
                     continue
                 rows.append({
