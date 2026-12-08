@@ -54,8 +54,9 @@ STR = {
         "s5_title": "预算：只发缩略图 + 一个裁剪",
         "s5_sub": "整图 {full} tok → 本方案 {plan} tok",
         "s5_label": "本方案",
-        "s5_whole": "整图 {full}",
-        "s5_parts": "缩略图 {thumb}  +  裁剪 {cw}×{ch} @ y={y}",
+        "s5_whole_label": "整图",
+        "s5_thumb": "缩略图",
+        "s5_crop": "裁剪",
         "s6_title": "实际发出去的两张图",
         "s6_sub": "缩略图给全局锚点，裁剪给原始像素",
         "s6_thumb": "缩略图",
@@ -103,8 +104,9 @@ STR = {
         "s5_title": "Budget: one thumbnail, one crop",
         "s5_sub": "{full} tok whole → {plan} tok here",
         "s5_label": "this plan",
-        "s5_whole": "whole {full}",
-        "s5_parts": "thumbnail {thumb}  +  crop {cw}×{ch} @ y={y}",
+        "s5_whole_label": "whole",
+        "s5_thumb": "thumbnail",
+        "s5_crop": "crop",
         "s6_title": "What actually gets sent",
         "s6_sub": "the thumbnail anchors the page; the crop keeps native pixels",
         "s6_thumb": "thumbnail",
@@ -264,8 +266,14 @@ def build(img: Image.Image, lang: str, query: str) -> tuple[list[Image.Image], l
         cv.rrect((bx0, by, bx1, by + 12), radius=6, fill=(40, 46, 54))
         w_plan = int((bx1 - bx0) * plan.est_tokens / full_tokens)
         cv.rrect((bx0, by, bx0 + max(6, w_plan), by + 12), radius=6, fill=P["orange"])
-        cv.text((668, 314), t["s5_whole"].format(**fmt), 15, P["dim"], "mono")
-        cv.text((668, 352), t["s5_parts"].format(**fmt), 16, P["text"], "mono")
+        cv.text_mixed((668, 314), [(t["s5_whole_label"] + " ", "reg"),
+                                   (f"{full_tokens}", "mono")], 15, P["dim"])
+        cv.text_mixed((668, 352), [(t["s5_thumb"] + " ", "reg"),
+                                   (f"{plan.thumb_long_side}", "mono"),
+                                   ("  +  ", "mono"),
+                                   (t["s5_crop"] + " ", "reg"),
+                                   (f"{c.w}×{c.h}", "mono"),
+                                   (f" @ y={c.y0}", "mono")], 15, P["text"])
         push(cv, 100)
 
     # ---- 6. 实发两张图 ----
