@@ -16,8 +16,8 @@ CLI 的 `--version`、HTTP 服务的 `/health.version` 与 `Server` 头都走同
   对照图也各一版（`compare.png` / `compare.zh-CN.png`）。
 - 动图与对照图由 `scripts/make_hero_gif.py` / `scripts/make_figure.py` 生成，
   画面里的 token 数、裁剪框、像素尺寸全部来自真实管线，换图重跑即可复现。
-- 渲染统一走 `scripts/media_kit.py`：2× 超采样后再缩放（中文笔画不再发虚）、
-  跨平台字体查找、统一调色板与栅格、场景间交叉淡入。
+- 渲染统一走 `scripts/media_kit.py`：2× 超采样后再缩放（中文笔画不再发虚）、跨平台字体查找、
+  单一强调色的中性调色板（编号 kicker + 顶部进度条）、版面整体更换时用淡出淡入而不是交叉淡化。
 
 **对外行为**
 
